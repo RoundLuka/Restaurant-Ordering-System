@@ -1,35 +1,69 @@
-"use strict";
-// importing modules
+
+// Modules
 const express = require('express');
+const http = require('http');
 const cors = require('cors');
-const mongoose = require('mongoose');
 const dotenv = require('dotenv');
-const morgan = require('morgan')
+const cookieParser = require('cookie-parser');
+const { Server } = require('socket.io');
+const morgan = require('morgan');
+const path = require("path");
 
-// importing routers
-const menuRouter = require('./routers/menu.router');
-
-// creating app
-const app = express();
-
-// load envrionmental variables into the process object
+// loading env variables into process obj
 dotenv.config();
 
-// middlewares
-app.use(express.json())
-app.use(cors());
+// config
+const connectDB = require('./config/db');
+const globalErrorHandler = require('./middleware/error.middleware');
 
-// monitioring
-app.use(morgan('dev'))
+// importing routers
+const authRouter = require('./routers/auth.router');
+const groupRouter = require('./routers/group.router');
+const messageRouter = require('./routers/message.router');
 
-// activating routers
-app.use('/api/menu', menuRouter)
+// Initializing app
+const app = express();
 
-app.get("/", (req, res, next) => {
-    res.status(200).json({data: "Server running"});
+const config = {
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    credentials: true
+}
+
+const server = http.createServer(app);
+const io = new Server(server, { cors: config });
+
+io.on('connection', (client) => {
+    client.on('join-group', (groupId) => {
+        if (groupId) client.join(`group:${groupId}`);
+    });
+
+    client.on('message:send', ({ groupId, message }) => {
+        if (!groupId || !message) return;
+        client.to(`group:${groupId}`).emit('message:received', message);
+    });
+
+    client.on('disconnect', () => {
+        console.log(`Socket disconnected: ${client.id}`);
+    });
 });
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => {
-    app.listen(process.env.PORT, () => console.log(`Server running on port ${process.env.PORT}`));
-})
-    .catch((err) => { console.log(err); });
+
+// Middlewares
+app.use(express.json())
+app.use(express.static(path.join(__dirname, "Images/products")))
+app.use(cors(config))
+app.use(express.urlencoded({extended: true}))
+app.use(cookieParser(config));
+app.use(morgan('dev'));
+
+// Routers
+app.use('/api/auth', authRouter);
+app.use('/api/group', groupRouter);
+app.use('/api/message', messageRouter);
+
+app.use(globalErrorHandler);
+
+server.listen(process.env.PORT || 3000, () => {
+    console.log("Server is running")
+
+    connectDB()
+});
