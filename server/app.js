@@ -20,12 +20,13 @@ const globalErrorHandler = require('./middleware/error.middleware');
 const authRouter = require('./routers/auth.router');
 const groupRouter = require('./routers/group.router');
 const messageRouter = require('./routers/message.router');
+const productRouter = require('./routers/product.router')
 
 // Initializing app
 const app = express();
 
 const config = {
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: process.env.CLIENT_URL || "http://localhost:3000",
     credentials: true
 }
 
@@ -59,6 +60,7 @@ app.use(morgan('dev'));
 app.use('/api/auth', authRouter);
 app.use('/api/group', groupRouter);
 app.use('/api/message', messageRouter);
+app.use("/api/food", productRouter)
 
 app.use(globalErrorHandler);
 

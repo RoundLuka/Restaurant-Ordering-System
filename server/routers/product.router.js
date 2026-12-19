@@ -1,6 +1,6 @@
 const express = require("express");
 const { createProduct, getProducts, getProduct, deleteProduct, updateProduct } = require("../controllers/product.controller");
-const protect = require("../middleware/auth.middleware.");
+const protect = require("../middleware/protect.middleware");
 const upload = require("../utils/image");
 
 const productRouter = express.Router();
