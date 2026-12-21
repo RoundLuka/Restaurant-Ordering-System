@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 const Register = () => {
     const { register } = useAuth();
-    const router = useRouter();
+    // const router = useRouter();
 
     function handleRegister (e) {
         e.preventDefault();
@@ -14,19 +14,19 @@ const Register = () => {
             username: e.target.username.value,
             email: e.target.email.value,
             password: e.target.password.value,
-            profIcon: e.target.profIcon.files[0]
+            // profIcon: e.target.profIcon.files[0]
         }
         register(data)
         e.target.reset()
-        router.push('/')
+        // router.push('/')
     }
-
+    //<input type="file" name="profIcon" required /> <br />
     return (
         <form onSubmit={handleRegister}>
             <input type="text" name="username" placeholder="Username" required /> <br />
             <input type="email" name="email" placeholder="Email" required /> <br />
             <input type="password" name="password" placeholder="Password" required /> <br />
-            <input type="file" name="profIcon" required /> <br />
+            
             <button type="Submit">Register</button>
         </form>
     )

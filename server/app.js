@@ -50,7 +50,7 @@ io.on('connection', (client) => {
 
 // Middlewares
 app.use(express.json())
-app.use(express.static(path.join(__dirname, "Images/products")))
+app.use("/uploads", express.static(path.join(__dirname, "Images")));
 app.use(cors(config))
 app.use(express.urlencoded({extended: true}))
 app.use(cookieParser(config));
@@ -66,6 +66,5 @@ app.use(globalErrorHandler);
 
 server.listen(process.env.PORT || 3000, () => {
     console.log("Server is running")
-
     connectDB()
 });

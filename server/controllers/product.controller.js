@@ -10,6 +10,8 @@ const path = require('path');
 const Product = require("../models/product.model");
 
 const createProduct = async (req, res, next) => {
+    // controller doesn't match protect middleware it should use userobject
+    // not just its id since it gives us user's full object
     const userId = req.userId;
     try {
         const { name, description, stock, price } = req.body;

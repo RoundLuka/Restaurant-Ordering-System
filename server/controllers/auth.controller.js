@@ -44,7 +44,7 @@ const signup = catchAsync(async (req, res, next) => {
         username,
         email,
         password,
-        profIcon: req.file.pfps
+        // profIcon: req.file.pfps
     })
 
     newUser.password = undefined;

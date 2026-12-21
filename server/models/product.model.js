@@ -15,6 +15,10 @@ const foodSchema = new mongoose.Schema({
     },
     inStock: {
         type: Boolean
+    },
+    icon: {
+        type: String,
+        required: true
     }
 }, { timestamps: true });
 

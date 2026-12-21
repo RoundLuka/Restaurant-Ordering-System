@@ -30,7 +30,7 @@ export function AuthContextProvider({children}) {
             formData.append('username', cred.username);
             formData.append('email', cred.email); 
             formData.append('password', cred.password);
-            formData.append('pfps', cred.profIcon)
+            // formData.append('pfps', cred.profIcon)
 
             const response = await fetch(API_URL + '/register', {
                 method: 'POST',
