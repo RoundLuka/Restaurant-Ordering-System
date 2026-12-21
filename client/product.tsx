@@ -1,9 +1,12 @@
 import useProduct from './context/ProductContext'
 
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
+
 type Product = {
     _id: string;
     name: string;
-    description: string;
+    category?: string;
+    inStock?: boolean;
     price: number;
     icon: string;
 }
@@ -23,9 +26,12 @@ const Product = ({ id }: { id?: string } = {}) => {
     return (
         <div>
             <h2 className="card-title">{product.name}</h2>
-            <p className="card-desc">Description: {product.description}</p>
+            {product.category && <p className="card-desc">Category: {product.category}</p>}
+            {product.inStock !== undefined && (
+                <p>{product.inStock ? "In stock" : "Out of stock"}</p>
+            )}
             <p className="card-price">Price: ${product.price}</p>
-            <img src={`http://localhost:3000/${product.icon}`} />
+            <img src={`${API_URL}/uploads/products/products/${product.icon}`} alt={product.name} />
             <button>Buy</button>
         </div>
     )

@@ -9,7 +9,7 @@ const useProduct = () => useContext(ProductContext);
 
 export default useProduct;
 
-const API_URL = 'http://localhost:8000/api/food'
+const API_URL = `${(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "")}/api/food`;
 
 export function ProductContextProvider({children}) {
     const [products, setProducts] = useState([]);

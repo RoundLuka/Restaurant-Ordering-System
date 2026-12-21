@@ -7,16 +7,18 @@ const Login = () => {
     const { login } = useAuth();
     const router = useRouter();
 
-    function handleLogin (e) {
+    async function handleLogin (e) {
         e.preventDefault();
 
         const data = {
             email: e.target.email.value,
             password: e.target.password.value
         }
-        login(data)
-        e.target.reset()
-        router.push('/')
+        const user = await login(data)
+        if (user) {
+            e.target.reset()
+            router.push('/')
+        }
     }
 
     return (

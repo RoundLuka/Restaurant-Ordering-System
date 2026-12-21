@@ -9,7 +9,8 @@ const useAuth = () => useContext(AuthContext)
 
 export default useAuth;
 
-const API_URL = 'http://localhost:3000/api/auth'
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
+const AUTH_URL = `${API_URL}/api/auth`;
 
 export function AuthContextProvider({children}) {
     const [user, setUser] = useState(null);
@@ -19,22 +20,18 @@ export function AuthContextProvider({children}) {
     }, [])
 
     useEffect(() => {
-        if(!null) {
-            localStorage.setItem("user", JSON.stringify(user))
-        }
+        localStorage.setItem("user", JSON.stringify(user))
     }, [user])
 
     const register = async (cred) => {
         try {
-            const formData = new FormData();
-            formData.append('username', cred.username);
-            formData.append('email', cred.email); 
-            formData.append('password', cred.password);
-            // formData.append('pfps', cred.profIcon)
-
-            const response = await fetch(API_URL + '/register', {
+            const response = await fetch(AUTH_URL + '/register', {
                 method: 'POST',
-                body: formData
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify(cred)
             })
 
             const data = await response.json()
@@ -43,16 +40,17 @@ export function AuthContextProvider({children}) {
             }
 
             toast.success(data.message)
-            setUser(data.newUser)
+            return true
 
         } catch (err) {
-            toast.error(err)
+            toast.error(err instanceof Error ? err.message : "Registration failed")
+            return null
         }
     }
 
     const login = async (cred) => {
         try {
-            const response = await fetch(API_URL + '/login', {
+            const response = await fetch(AUTH_URL + '/login', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -67,10 +65,12 @@ export function AuthContextProvider({children}) {
                 throw new Error(data.message)
             }
             toast.success(data.message)
-            setUser(data.foundUser)
+            setUser(data.user)
+            return data.user
 
         } catch (err) {
-            toast.error(err)
+            toast.error(err instanceof Error ? err.message : "Login failed")
+            return null
         }
     }
 

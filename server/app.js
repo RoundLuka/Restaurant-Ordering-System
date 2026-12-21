@@ -17,10 +17,11 @@ const connectDB = require('./config/db');
 const globalErrorHandler = require('./middleware/error.middleware');
 
 // importing routers
-const authRouter = require('./routers/auth.router');
+const userRouter = require('./routers/user.router');
 const groupRouter = require('./routers/group.router');
 const messageRouter = require('./routers/message.router');
 const productRouter = require('./routers/product.router')
+const orderRouter = require('./routers/order.router')
 
 // Initializing app
 const app = express();
@@ -50,17 +51,18 @@ io.on('connection', (client) => {
 
 // Middlewares
 app.use(express.json())
-app.use("/uploads", express.static(path.join(__dirname, "Images")));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use(cors(config))
 app.use(express.urlencoded({extended: true}))
 app.use(cookieParser(config));
 app.use(morgan('dev'));
 
 // Routers
-app.use('/api/auth', authRouter);
+app.use('/api/auth', userRouter);
 app.use('/api/group', groupRouter);
 app.use('/api/message', messageRouter);
 app.use("/api/food", productRouter)
+app.use("/api/orders", orderRouter)
 
 app.use(globalErrorHandler);
 

@@ -8,8 +8,8 @@ const productRouter = express.Router();
 
 
 productRouter.post("/", protect, checkAdmin, upload.single('products'), createProduct)
-productRouter.get("/", getProducts)
-productRouter.get("/:id", getProduct)
+productRouter.get("/", protect, getProducts)
+productRouter.get("/:id", protect, getProduct)
 productRouter.delete("/:id", protect, checkAdmin, deleteProduct)
 productRouter.put("/:id", protect, checkAdmin, updateProduct)
 

@@ -43,8 +43,7 @@ const signup = catchAsync(async (req, res, next) => {
     const newUser = await User.create({
         username,
         email,
-        password,
-        // profIcon: req.file.pfps
+        password: hashedPassword
     })
 
     newUser.password = undefined;
@@ -72,6 +71,7 @@ const login = catchAsync(async (req, res, next) => {
     }
 
     sendToken(res, user);
+    user.password = undefined;
 
     res.status(200).json({
         status: 'success',

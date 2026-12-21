@@ -13,7 +13,10 @@ const Navbar = () => {
                 
                 { user ? (
                     <>
-                        <li><Link href='/admin'>Admin</Link></li>
+                        {(user.role === "Employee" || user.role === "Admin") && (
+                            <li><Link href='/employee'>Employee</Link></li>
+                        )}
+                        {user.role === "Admin" && <li><Link href='/admin'>Admin</Link></li>}
                     </>
                 ) : (
                     <>
