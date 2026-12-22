@@ -9,6 +9,7 @@ export default function RegisterPage() {
     const router = useRouter();
     const [email, setEmail] = useState("");
     const [codeSent, setCodeSent] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     async function handleRegister (e) {
         e.preventDefault();
@@ -18,11 +19,17 @@ export default function RegisterPage() {
             email: e.target.email.value,
             password: e.target.password.value,
         }
-        const user = await register(data)
-        if (user) {
-            setEmail(data.email)
-            setCodeSent(true)
-            e.target.reset()
+        setIsSubmitting(true)
+
+        try {
+            const user = await register(data)
+            if (user) {
+                setEmail(data.email)
+                setCodeSent(true)
+                e.target.reset()
+            }
+        } finally {
+            setIsSubmitting(false)
         }
     }
 
@@ -60,7 +67,7 @@ export default function RegisterPage() {
             <input type="email" name="email" placeholder="Email" required /> <br />
             <input type="password" name="password" placeholder="Password" required /> <br />
 
-            <button type="Submit">Register</button>
+            <button type="submit" disabled={isSubmitting}>{isSubmitting ? "Sending verification code..." : "Register"}</button>
         </form>
     )
 }

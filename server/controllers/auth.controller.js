@@ -20,11 +20,12 @@ const createToken = (user) => {
 
 const sendToken = (res, user) => {
     const token = createToken(user);
+    const isProduction = process.env.NODE_ENV === 'production' || process.env.NODE_ENV === 'prod';
     res.cookie('authToken', token, {
         maxAge: process.env.EXPIRE_TIME * 1000 * 3600 * 24,
-        sameSite: process.env.NODE_ENV === 'prod' ? 'None' : 'Strict',
-        httpOnly: process.env.NODE_ENV === 'prod',
-        secure: process.env.NODE_ENV === 'prod'
+        sameSite: isProduction ? 'None' : 'Strict',
+        httpOnly: true,
+        secure: isProduction
     })
 }
 

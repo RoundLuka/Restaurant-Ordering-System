@@ -34,9 +34,9 @@ export function AuthContextProvider({children}) {
                 body: JSON.stringify(cred)
             })
 
-            const data = await response.json()
+            const data = await response.json().catch(() => null)
             if(!response.ok) {
-                throw new Error(data.message)
+                throw new Error(data?.message || "Couldn't register. Please try again.")
             }
 
             toast.success(data.message)
