@@ -23,7 +23,7 @@ const sendToken = (res, user) => {
     const isProduction = process.env.NODE_ENV === 'production' || process.env.NODE_ENV === 'prod';
     res.cookie('authToken', token, {
         maxAge: process.env.EXPIRE_TIME * 1000 * 3600 * 24,
-        sameSite: isProduction ? 'None' : 'Strict',
+        sameSite: 'lax',
         httpOnly: true,
         secure: isProduction
     })
@@ -36,7 +36,13 @@ const setVerificationCode = async (user) => {
     user.verificationCode = await bcrypt.hash(code, 10);
     user.verificationCodeExpires = new Date(Date.now() + 10 * 60 * 1000);
     await user.save();
-    await sendVerificationEmail(user.email, code);
+
+    try {
+        await sendVerificationEmail(user.email, code);
+    } catch (err) {
+        console.log(err.message)
+        throw new AppError(503, "Couldn't send the verification code. Please try again.");
+    }
 }
 
 const register = catchAsync(async (req, res, next) => {
@@ -51,6 +57,13 @@ const register = catchAsync(async (req, res, next) => {
     const account = await User.findOne({email: normalizedEmail});
 
     if (account) {
+        if (!account.isVerified && await bcrypt.compare(password, account.password)) {
+            return res.status(200).json({
+                status: 'success',
+                message: 'Check your email for the verification code or request a new code.'
+            })
+        }
+
         return next(new AppError(400, 'Account with same email exists'))
     }
 
@@ -60,12 +73,7 @@ const register = catchAsync(async (req, res, next) => {
         password: await bcrypt.hash(password, 10)
     });
 
-    try {
-        await setVerificationCode(newUser);
-    } catch (err) {
-        await User.findByIdAndDelete(newUser._id);
-        throw err;
-    }
+    await setVerificationCode(newUser);
 
     res.status(201).json({
         status: 'success',
@@ -76,14 +84,14 @@ const register = catchAsync(async (req, res, next) => {
 const login = catchAsync(async (req, res, next) => {
     const {email, password} = req.body;
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
         return next(new AppError(400, "Email and password are required"));
     }
 
     const user = await User.findOne({email: email.trim().toLowerCase()});
 
     if (!user || !(await bcrypt.compare(password, user.password))) {
-        return next(new AppError(400, 'Email or password is incorrect'))
+        return next(new AppError(401, 'Email or password is incorrect'))
     }
 
     if (!user.isVerified) {
@@ -110,6 +118,13 @@ const verify = catchAsync(async (req, res, next) => {
     const user = await User.findOne({email: email.trim().toLowerCase()})
         .select('+verificationCode +verificationCodeExpires');
 
+    if (user?.isVerified) {
+        return res.status(200).json({
+            status: 'success',
+            message: 'Email is already verified. You can now log in.'
+        })
+    }
+
     if (!user || !user.verificationCode || !user.verificationCodeExpires || user.verificationCodeExpires <= new Date()) {
         return next(new AppError(400, "Verification code is invalid or expired"));
     }
@@ -118,10 +133,22 @@ const verify = catchAsync(async (req, res, next) => {
         return next(new AppError(400, "Verification code is incorrect"));
     }
 
-    user.isVerified = true;
-    user.verificationCode = undefined;
-    user.verificationCodeExpires = undefined;
-    await user.save();
+    const result = await User.updateOne({
+        _id: user._id,
+        isVerified: false,
+        verificationCode: user.verificationCode,
+        verificationCodeExpires: {$gt: new Date()}
+    }, {
+        $set: {isVerified: true},
+        $unset: {verificationCode: '', verificationCodeExpires: ''}
+    });
+
+    if (!result.modifiedCount) {
+        const verifiedUser = await User.findById(user._id);
+        if (!verifiedUser?.isVerified) {
+            return next(new AppError(400, "Verification code is invalid or expired"));
+        }
+    }
 
     res.status(200).json({
         status: 'success',
@@ -154,4 +181,27 @@ const resendVerification = catchAsync(async (req, res, next) => {
     })
 });
 
-module.exports = {register, signup: register, login, verify, resendVerification}
+const getCurrentUser = catchAsync(async (req, res, next) => {
+    const user = req.user;
+    user.password = undefined;
+
+    res.status(200).json({
+        status: 'success',
+        user
+    })
+});
+
+const logout = (req, res) => {
+    res.clearCookie('authToken', {
+        sameSite: 'lax',
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production' || process.env.NODE_ENV === 'prod'
+    })
+
+    res.status(200).json({
+        status: 'success',
+        message: 'Logged out'
+    })
+}
+
+module.exports = {register, signup: register, login, verify, resendVerification, getCurrentUser, logout}

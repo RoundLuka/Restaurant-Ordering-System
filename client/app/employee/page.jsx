@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import useAuth from "../../context/AuthContext";
-import API_URL from "../../lib/api";
 
 export default function EmployeePage() {
     const { user, logout } = useAuth();
@@ -19,7 +18,7 @@ export default function EmployeePage() {
 
         async function getOrders() {
             try {
-                const response = await fetch(`${API_URL}/api/orders`, {
+                const response = await fetch('/api/orders', {
                     credentials: "include"
                 });
                 const data = await response.json();
@@ -51,7 +50,7 @@ export default function EmployeePage() {
 
     async function updateStatus(id, status) {
         try {
-            const response = await fetch(`${API_URL}/api/orders/${id}/status`, {
+            const response = await fetch(`/api/orders/${id}/status`, {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json"

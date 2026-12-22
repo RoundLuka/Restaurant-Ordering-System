@@ -2,22 +2,30 @@
 
 import useAuth from "../../context/AuthContext";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function LoginPage() {
     const { login } = useAuth();
     const router = useRouter();
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     async function handleLogin (e) {
         e.preventDefault();
+        if (isSubmitting) return;
 
         const data = {
             email: e.target.email.value,
             password: e.target.password.value
         }
-        const user = await login(data)
-        if (user) {
-            e.target.reset()
-            router.push('/')
+        setIsSubmitting(true)
+
+        try {
+            const user = await login(data)
+            if (user) {
+                router.push('/')
+            }
+        } finally {
+            setIsSubmitting(false)
         }
     }
 
@@ -25,7 +33,7 @@ export default function LoginPage() {
         <form onSubmit={handleLogin}>
             <input type="email" name="email" placeholder="Email" required /> <br />
             <input type="password" name="password" placeholder="Password" required /> <br />
-            <button type="Submit">Login</button>
+            <button type="submit" disabled={isSubmitting}>{isSubmitting ? "Logging in..." : "Login"}</button>
         </form>
     )
 }

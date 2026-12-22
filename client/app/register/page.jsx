@@ -10,9 +10,11 @@ export default function RegisterPage() {
     const [email, setEmail] = useState("");
     const [codeSent, setCodeSent] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isResending, setIsResending] = useState(false);
 
     async function handleRegister (e) {
         e.preventDefault();
+        if (isSubmitting) return;
 
         const data = {
             username: e.target.username.value,
@@ -35,15 +37,32 @@ export default function RegisterPage() {
 
     async function handleVerify (e) {
         e.preventDefault();
+        if (isSubmitting || isResending) return;
 
-        const isVerified = await verify({
-            email,
-            code: e.target.code.value
-        })
+        setIsSubmitting(true)
 
-        if (isVerified) {
-            e.target.reset()
-            router.push('/login')
+        try {
+            const isVerified = await verify({
+                email,
+                code: e.target.code.value
+            })
+
+            if (isVerified) {
+                router.push('/login')
+            }
+        } finally {
+            setIsSubmitting(false)
+        }
+    }
+
+    async function handleResend () {
+        if (isSubmitting || isResending) return;
+
+        setIsResending(true)
+        try {
+            await resendVerification(email)
+        } finally {
+            setIsResending(false)
         }
     }
 
@@ -53,10 +72,10 @@ export default function RegisterPage() {
                 <h1>Verify your email</h1>
                 <p>Enter the code sent to {email}.</p>
                 <form onSubmit={handleVerify}>
-                    <input type="text" name="code" placeholder="Verification code" inputMode="numeric" required /> <br />
-                    <button type="submit">Verify email</button>
+                    <input type="text" name="code" placeholder="Verification code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required /> <br />
+                    <button type="submit" disabled={isSubmitting || isResending}>{isSubmitting ? "Verifying..." : "Verify email"}</button>
                 </form>
-                <button onClick={() => resendVerification(email)}>Resend code</button>
+                <button onClick={handleResend} disabled={isSubmitting || isResending}>{isResending ? "Sending code..." : "Resend code"}</button>
             </>
         )
     }

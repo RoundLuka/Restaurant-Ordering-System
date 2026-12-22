@@ -2,7 +2,6 @@
 
 import { useContext, createContext, useState, useEffect } from "react";
 import { toast } from "react-toastify";
-import API_URL from "../lib/api";
 
 const ProductContext = createContext();
 
@@ -10,7 +9,7 @@ const useProduct = () => useContext(ProductContext);
 
 export default useProduct;
 
-const FOOD_URL = `${API_URL}/api/food`;
+const FOOD_URL = "/api/food";
 
 export function ProductContextProvider({children}) {
     const [products, setProducts] = useState([]);
@@ -57,7 +56,6 @@ export function ProductContextProvider({children}) {
             if(!response.ok) {
                 throw new Error(data.message)
             }
-            toast.success(data.message)
             setProducts(data.allProducts)
             
         } catch (err) {

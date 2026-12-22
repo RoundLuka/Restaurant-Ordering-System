@@ -2,7 +2,6 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import API_URL from "../lib/api";
 
 const AuthContext = createContext();
 
@@ -10,18 +9,21 @@ const useAuth = () => useContext(AuthContext)
 
 export default useAuth;
 
-const AUTH_URL = `${API_URL}/api/auth`;
+const AUTH_URL = "/api/auth";
 
 export function AuthContextProvider({children}) {
     const [user, setUser] = useState(null);
 
     useEffect(() => {
-        setUser(JSON.parse(localStorage.getItem("user")) || null)
+        fetch(AUTH_URL + '/me', {
+            credentials: 'include'
+        }).then(async (response) => {
+            if (response.ok) {
+                const data = await response.json()
+                setUser(data.user)
+            }
+        }).catch(() => null)
     }, [])
-
-    useEffect(() => {
-        localStorage.setItem("user", JSON.stringify(user))
-    }, [user])
 
     const register = async (cred) => {
         try {
@@ -35,7 +37,7 @@ export function AuthContextProvider({children}) {
             })
 
             const data = await response.json().catch(() => null)
-            if(!response.ok) {
+            if(!response.ok || !data) {
                 throw new Error(data?.message || "Couldn't register. Please try again.")
             }
 
@@ -58,9 +60,9 @@ export function AuthContextProvider({children}) {
                 body: JSON.stringify(cred)
             })
 
-            const data = await response.json()
-            if(!response.ok) {
-                throw new Error(data.message)
+            const data = await response.json().catch(() => null)
+            if(!response.ok || !data) {
+                throw new Error(data?.message || "Couldn't verify your email. Please try again.")
             }
 
             toast.success(data.message)
@@ -82,9 +84,9 @@ export function AuthContextProvider({children}) {
                 body: JSON.stringify({email})
             })
 
-            const data = await response.json()
-            if(!response.ok) {
-                throw new Error(data.message)
+            const data = await response.json().catch(() => null)
+            if(!response.ok || !data) {
+                throw new Error(data?.message || "Couldn't resend the verification code")
             }
 
             toast.success(data.message)
@@ -107,10 +109,10 @@ export function AuthContextProvider({children}) {
                 body: JSON.stringify(cred)
             })
 
-            const data = await response.json();
+            const data = await response.json().catch(() => null);
             
-            if(!response.ok) {
-                throw new Error(data.message)
+            if(!response.ok || !data) {
+                throw new Error(data?.message || "Couldn't log in. Please try again.")
             }
             toast.success(data.message)
             setUser(data.user)
@@ -122,10 +124,22 @@ export function AuthContextProvider({children}) {
         }
     }
 
-    const logout = () => {
-        setUser(null)
-        localStorage.setItem("user", null)
-        toast.success("Logged out")
+    const logout = async () => {
+        try {
+            const response = await fetch(AUTH_URL + '/logout', {
+                method: 'POST',
+                credentials: 'include'
+            })
+
+            if (!response.ok) {
+                throw new Error("Couldn't log out")
+            }
+
+            setUser(null)
+            toast.success("Logged out")
+        } catch (err) {
+            toast.error(err.message)
+        }
     }
     
     return (

@@ -8,13 +8,19 @@ const protect = catchAsync(async (req, res, next) => {
     const { authToken } = req.cookies;
 
     if (!authToken) {
-        return next(new AppError(400, "Auth cookie is required!"))
+        return next(new AppError(401, "Please log in first"))
     }
 
-    const payload = jwt.verify(authToken, process.env.JWT_SECRET);
+    let payload;
+
+    try {
+        payload = jwt.verify(authToken, process.env.JWT_SECRET);
+    } catch (err) {
+        return next(new AppError(401, "Token is invalid or expired"));
+    }
     
     if(!payload) {
-        return res.status(400).json({
+        return res.status(401).json({
             status: "fail",
             message: "Token is either incorrect or expired"
         })
@@ -22,7 +28,7 @@ const protect = catchAsync(async (req, res, next) => {
     
     const user = await User.findById(payload.id)
     if (!user) {
-        return next(new AppError(400, 'Token is invalid or expired'));
+        return next(new AppError(401, 'Token is invalid or expired'));
     }
 
     req.user = user;
