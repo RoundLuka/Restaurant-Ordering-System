@@ -30,8 +30,15 @@ const sendMessage = catchAsync(async (req, res, next) => {
         }
     }
 
-    const createdMessage = await Message.create({sender: req.user._id, customer: customer._id, content: message.trim()});
-    const newMessage = await Message.findById(createdMessage._id).populate('sender', 'username role');
+    const messageData = {
+        sender: req.user._id,
+        customer: customer._id,
+        content: message.trim()
+    };
+
+    const createdMessage = await Message.create(messageData);
+    const newMessage = await Message.findById(createdMessage._id)
+        .populate('sender', 'username role');
 
     const io = req.app.get('io');
     if (io) io.to(`support:${customer._id}`).emit('support:message', newMessage);
@@ -76,25 +83,71 @@ const getSupportThreads = catchAsync(async (req, res, next) => {
 
     const userCollection = User.collection.name;
     const threads = await Message.aggregate([
-        {$sort: {createdAt: -1}},
-        {$group: {_id: '$customer', lastMessage: {$first: '$$ROOT'}}},
-        {$lookup: {from: userCollection, localField: '_id', foreignField: '_id', as: 'customer'}},
-        {$unwind: '$customer'},
-        {$lookup: {from: userCollection, localField: 'lastMessage.sender', foreignField: '_id', as: 'sender'}},
-        {$unwind: '$sender'},
-        {$project: {
-            customer: {_id: '$customer._id', username: '$customer.username', email: '$customer.email'},
-            lastMessage: {
-                _id: '$lastMessage._id',
-                content: '$lastMessage.content',
-                createdAt: '$lastMessage.createdAt',
-                sender: {_id: '$sender._id', username: '$sender.username', role: '$sender.role'}
+        {
+            $sort: {
+                createdAt: -1
             }
-        }},
-        {$sort: {'lastMessage.createdAt': -1}}
+        },
+        {
+            $group: {
+                _id: '$customer',
+                lastMessage: {
+                    $first: '$$ROOT'
+                }
+            }
+        },
+        {
+            $lookup: {
+                from: userCollection,
+                localField: '_id',
+                foreignField: '_id',
+                as: 'customer'
+            }
+        },
+        {
+            $unwind: '$customer'
+        },
+        {
+            $lookup: {
+                from: userCollection,
+                localField: 'lastMessage.sender',
+                foreignField: '_id',
+                as: 'sender'
+            }
+        },
+        {
+            $unwind: '$sender'
+        },
+        {
+            $project: {
+                customer: {
+                    _id: '$customer._id',
+                    username: '$customer.username',
+                    email: '$customer.email'
+                },
+                lastMessage: {
+                    _id: '$lastMessage._id',
+                    content: '$lastMessage.content',
+                    createdAt: '$lastMessage.createdAt',
+                    sender: {
+                        _id: '$sender._id',
+                        username: '$sender.username',
+                        role: '$sender.role'
+                    }
+                }
+            }
+        },
+        {
+            $sort: {
+                'lastMessage.createdAt': -1
+            }
+        }
     ]);
 
-    res.status(200).json({status: 'success', threads});
+    res.status(200).json({
+        status: 'success',
+        threads
+    });
 });
 
 const deleteMessage = catchAsync(async (req, res, next) => {

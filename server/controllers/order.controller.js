@@ -149,27 +149,78 @@ const updateOrderStatus = async (req, res, next) => {
 const getAdminStatistics = async (req, res, next) => {
     try {
         const startDate = new Date();
+
         startDate.setUTCHours(0, 0, 0, 0);
         startDate.setUTCDate(startDate.getUTCDate() - 6);
 
         const [customerCount, orderCount, completedIncome, statusRows, dailyRows] = await Promise.all([
-            User.countDocuments({role: 'Customer'}),
+            User.countDocuments({
+                role: 'Customer'
+            }),
             Order.countDocuments(),
             Order.aggregate([
-                {$match: {status: 'Completed'}},
-                {$group: {_id: null, total: {$sum: '$total'}}}
+                {
+                    $match: {
+                        status: 'Completed'
+                    }
+                },
+                {
+                    $group: {
+                        _id: null,
+                        total: {
+                            $sum: '$total'
+                        }
+                    }
+                }
             ]),
             Order.aggregate([
-                {$group: {_id: '$status', count: {$sum: 1}}}
+                {
+                    $group: {
+                        _id: '$status',
+                        count: {
+                            $sum: 1
+                        }
+                    }
+                }
             ]),
             Order.aggregate([
-                {$match: {createdAt: {$gte: startDate}}},
-                {$group: {
-                    _id: {$dateToString: {format: '%Y-%m-%d', date: '$createdAt', timezone: 'UTC'}},
-                    orders: {$sum: 1},
-                    income: {$sum: {$cond: [{$eq: ['$status', 'Completed']}, '$total', 0]}}
-                }},
-                {$sort: {_id: 1}}
+                {
+                    $match: {
+                        createdAt: {
+                            $gte: startDate
+                        }
+                    }
+                },
+                {
+                    $group: {
+                        _id: {
+                            $dateToString: {
+                                format: '%Y-%m-%d',
+                                date: '$createdAt',
+                                timezone: 'UTC'
+                            }
+                        },
+                        orders: {
+                            $sum: 1
+                        },
+                        income: {
+                            $sum: {
+                                $cond: [
+                                    {
+                                        $eq: ['$status', 'Completed']
+                                    },
+                                    '$total',
+                                    0
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    $sort: {
+                        _id: 1
+                    }
+                }
             ])
         ]);
 
@@ -179,22 +230,34 @@ const getAdminStatistics = async (req, res, next) => {
             Completed: 0,
             Rejected: 0
         };
-        statusRows.forEach((row) => {
-            statusCounts[row._id] = row.count;
-        });
 
-        const dailyByDate = new Map(dailyRows.map((row) => [row._id, row]));
-        const daily = Array.from({length: 7}, (_, index) => {
+        for (const row of statusRows) {
+            statusCounts[row._id] = row.count;
+        }
+
+        const daily = [];
+
+        for (let index = 0; index < 7; index += 1) {
             const date = new Date(startDate);
+
             date.setUTCDate(startDate.getUTCDate() + index);
+
             const key = date.toISOString().slice(0, 10);
-            const row = dailyByDate.get(key);
-            return {
+            let row;
+
+            for (const dailyRow of dailyRows) {
+                if (dailyRow._id === key) {
+                    row = dailyRow;
+                    break;
+                }
+            }
+
+            daily.push({
                 date: key,
                 orders: row?.orders || 0,
                 income: row?.income || 0
-            };
-        });
+            });
+        }
 
         res.status(200).json({
             status: 'success',
@@ -211,4 +274,9 @@ const getAdminStatistics = async (req, res, next) => {
     }
 };
 
-module.exports = { createOrder, getOrders, updateOrderStatus, getAdminStatistics };
+module.exports = {
+    createOrder,
+    getOrders,
+    updateOrderStatus,
+    getAdminStatistics
+};
