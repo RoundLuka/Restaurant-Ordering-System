@@ -25,6 +25,8 @@ export function ProductContextProvider({children}) {
         formData.append('name', prodInfo.name);
         formData.append('description', prodInfo.description);
         formData.append('stock', prodInfo.stock);
+        formData.append('category', prodInfo.category || "");
+        formData.append('inStock', String(prodInfo.inStock));
         formData.append('price', prodInfo.price)
         formData.append('products', prodInfo.icon)
 
@@ -42,8 +44,10 @@ export function ProductContextProvider({children}) {
             }
             toast.success(data.message)
             setProducts((prev) => [...prev, data.newProduct])
+            return true
         } catch(err) {
-            toast.error(err)
+            toast.error(err.message)
+            return false
         }
     }
 
@@ -59,7 +63,7 @@ export function ProductContextProvider({children}) {
             setProducts(data.allProducts)
             
         } catch (err) {
-            toast.error(err)
+            toast.error(err.message)
         } finally {
             setLoading(false)
         }
@@ -78,7 +82,7 @@ export function ProductContextProvider({children}) {
             setProducts((prev) => [...prev, data.foundProduct])
             
         } catch (err) {
-            toast.error(err)
+            toast.error(err.message)
         } finally {
             setLoading(false)
         }
@@ -92,14 +96,17 @@ export function ProductContextProvider({children}) {
             });
             
             if(!response.ok) {
-                return toast.error("Product couldn't be deleted")
+                const data = await response.json().catch(() => null)
+                throw new Error(data?.message || "Product couldn't be deleted")
             }
 
             const filteredProducts = products.filter((prod) => prod._id !== id)
             setProducts(filteredProducts)
             toast.success("Product deleted")
+            return true
         } catch(err) {
-            toast.error(err)
+            toast.error(err.message)
+            return false
         }
     }
 
@@ -120,10 +127,12 @@ export function ProductContextProvider({children}) {
                 throw new Error(data.message)
             }
             toast.success("Product updated successfully")
-            getAllProducts()
+            await getAllProducts()
+            return true
 
         } catch(err) {
-            toast.error(err)
+            toast.error(err.message)
+            return false
         }
     }
 

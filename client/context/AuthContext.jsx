@@ -13,6 +13,7 @@ const AUTH_URL = "/api/auth";
 
 export function AuthContextProvider({children}) {
     const [user, setUser] = useState(null);
+    const [authLoading, setAuthLoading] = useState(true);
 
     useEffect(() => {
         fetch(AUTH_URL + '/me', {
@@ -22,7 +23,7 @@ export function AuthContextProvider({children}) {
                 const data = await response.json()
                 setUser(data.user)
             }
-        }).catch(() => null)
+        }).catch(() => null).finally(() => setAuthLoading(false))
     }, [])
 
     const register = async (cred) => {
@@ -143,7 +144,7 @@ export function AuthContextProvider({children}) {
     }
     
     return (
-        <AuthContext.Provider value={{user, register, verify, resendVerification, login, logout}}>
+        <AuthContext.Provider value={{user, authLoading, register, verify, resendVerification, login, logout}}>
             {children}
         </AuthContext.Provider>
     )

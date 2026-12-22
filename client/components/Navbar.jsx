@@ -2,29 +2,38 @@
 
 import Link from 'next/link'
 import useAuth from "../context/AuthContext";
+import useCart from "../context/CartContext";
 
 const Navbar = () => {
-    const { user } = useAuth();
+    const { user, logout, authLoading } = useAuth();
+    const { cart } = useCart();
+    const count = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
 
     return (
-        <nav>
-            <ul>
-                <li><Link href='/'>Home</Link></li>
+        <nav className="site-nav">
+            <div className="nav-inner">
+                <Link href='/' className="brand"><span className="brand-mark">R.</span><span>Restaurant</span></Link>
+                <div className="nav-links">
+                <Link href='/'>Menu</Link>
                 
                 { user ? (
                     <>
+                        {user.role === "Customer" && <Link href='/orders'>My orders</Link>}
                         {(user.role === "Employee" || user.role === "Admin") && (
-                            <li><Link href='/employee'>Employee</Link></li>
+                            <Link href='/employee'>Orders</Link>
                         )}
-                        {user.role === "Admin" && <li><Link href='/admin'>Admin</Link></li>}
+                        {user.role === "Admin" && <Link href='/admin'>Manage menu</Link>}
+                        <button className="nav-logout" onClick={logout}>Log out</button>
                     </>
-                ) : (
+                ) : !authLoading && (
                     <>
-                        <li><Link href='/register'>Register</Link></li>
-                        <li><Link href='/login'>Login</Link></li>
+                        <Link href='/register'>Register</Link>
+                        <Link href='/login'>Log in</Link>
                     </>
                 )}
-            </ul>
+                {(!user || user.role === "Customer") && <Link href='/#your-order' className="nav-cart">Cart <span>{count}</span></Link>}
+                </div>
+            </div>
         </nav>
     )
 }

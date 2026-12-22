@@ -3,11 +3,14 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import useAuth from "../../context/AuthContext";
+import { formatPrice } from "../../lib/menu";
 
 export default function EmployeePage() {
-    const { user, logout } = useAuth();
+    const { user, authLoading } = useAuth();
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [updating, setUpdating] = useState(null);
+    const [filter, setFilter] = useState("All");
 
     useEffect(() => {
         if (!user || (user.role !== "Employee" && user.role !== "Admin")) {
@@ -42,13 +45,18 @@ export default function EmployeePage() {
         }
 
         getOrders();
+        const timer = setInterval(getOrders, 10000);
 
         return () => {
             active = false;
+            clearInterval(timer);
         };
     }, [user]);
 
     async function updateStatus(id, status) {
+        if (updating) return;
+        setUpdating(id);
+
         try {
             const response = await fetch(`/api/orders/${id}/status`, {
                 method: "PATCH",
@@ -65,66 +73,69 @@ export default function EmployeePage() {
             }
 
             setOrders((previousOrders) =>
-                previousOrders.map((order) => order._id === id ? data.order : order)
+                previousOrders.map((order) => order._id === id ? {...order, ...data.order, customer: order.customer} : order)
             );
             toast.success(data.message);
         } catch (err) {
             toast.error(err instanceof Error ? err.message : "Couldn't update order");
+        } finally {
+            setUpdating(null);
         }
     }
 
+    if (authLoading) return <main className="page-shell empty-state">Loading your account...</main>;
+
     if (!user) {
-        return <p>Please log in to access the employee panel.</p>;
+        return <main className="page-shell empty-state">Please log in to access the employee panel.</main>;
     }
 
     if (user.role !== "Employee" && user.role !== "Admin") {
-        return <p>Employee access is required to view orders.</p>;
+        return <main className="page-shell empty-state">Employee access is required to view orders.</main>;
     }
 
-    return (
-        <>
-            <h1>Employee Panel</h1>
-            <p>Username: {user.username}</p>
-            <p>Email: {user.email}</p>
-            <button onClick={logout}>Logout</button>
+    const filteredOrders = orders.filter((order) => filter === "All" || order.status === filter);
 
-            <h2>Orders</h2>
+    return (
+        <main className="page-shell dashboard-page">
+            <div className="menu-heading"><div><h1>Restaurant orders</h1><p className="muted">Accept new orders and update their status.</p></div><span className="staff-user">{user.username} · {user.role}</span></div>
+            <div className="stats-grid">
+                <div className="panel stat"><span>Awaiting approval</span><strong>{orders.filter((order) => order.status === "Awaiting Approval").length}</strong></div>
+                <div className="panel stat"><span>Accepted</span><strong>{orders.filter((order) => order.status === "Pending").length}</strong></div>
+                <div className="panel stat"><span>Completed</span><strong>{orders.filter((order) => order.status === "Completed").length}</strong></div>
+            </div>
+            <div className="category-filters">{["All", "Awaiting Approval", "Pending", "Completed", "Rejected"].map((status) => <button className={filter === status ? "category active" : "category"} key={status} onClick={() => setFilter(status)}>{status === "Pending" ? "Accepted" : status}</button>)}</div>
             {loading ? (
-                <p>Loading orders...</p>
-            ) : orders.length === 0 ? (
-                <p>No orders yet.</p>
+                <div className="empty-state">Loading orders...</div>
+            ) : filteredOrders.length === 0 ? (
+                <div className="empty-state">No orders found.</div>
             ) : (
-                orders.map((order) => (
-                    <div key={order._id}>
-                        <h3>Order: {order._id}</h3>
-                        <p>Customer: {order.customer?.username || order.customer}</p>
-                        <p>Status: {order.status}</p>
+                <div className="orders-grid">{filteredOrders.map((order) => (
+                    <article className="panel order-card" key={order._id}>
+                        <div className="section-heading"><h2>Order #{order._id.slice(-6).toUpperCase()}</h2><span className={`status-badge ${order.status.toLowerCase().replaceAll(' ', '-')}`}>{order.status === "Pending" ? "Accepted" : order.status}</span></div>
+                        <p className="muted order-date">{order.customer?.username || order.customer} · {new Date(order.createdAt).toLocaleString()}</p>
                         {order.items.map((item, index) => (
-                            <p key={`${order._id}-${index}`}>
-                                {item.name} x {item.quantity} - ${item.unitPrice}
-                            </p>
+                            <div className="order-line" key={`${order._id}-${index}`}><span>{item.quantity} × {item.name}</span><strong>{formatPrice(item.unitPrice * item.quantity)}</strong></div>
                         ))}
-                        <p>Total: ${order.total}</p>
+                        <div className="cart-total"><span>Total</span><strong>{formatPrice(order.total)}</strong></div>
 
                         {order.status === "Awaiting Approval" && (
-                            <>
-                                <button onClick={() => updateStatus(order._id, "Pending")}>
+                            <div className="order-actions">
+                                <button className="btn btn-primary" disabled={Boolean(updating)} onClick={() => updateStatus(order._id, "Pending")}>
                                     Accept
                                 </button>
-                                <button onClick={() => updateStatus(order._id, "Rejected")}>
+                                <button className="btn btn-danger" disabled={Boolean(updating)} onClick={() => updateStatus(order._id, "Rejected")}>
                                     Reject
                                 </button>
-                            </>
+                            </div>
                         )}
                         {order.status === "Pending" && (
-                            <button onClick={() => updateStatus(order._id, "Completed")}>
+                            <button className="btn btn-primary" disabled={Boolean(updating)} onClick={() => updateStatus(order._id, "Completed")}>
                                 Mark completed
                             </button>
                         )}
-                        <hr />
-                    </div>
-                ))
+                    </article>
+                ))}</div>
             )}
-        </>
+        </main>
     );
 }

@@ -1,0 +1,1990 @@
+[
+  {
+    "name": "1984, SOLOMNISHVILI",
+    "category": "Wine",
+    "price": 90.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/1984_solomnishvili.webp"
+  },
+  {
+    "name": "ABSOLUT VODKA",
+    "category": "Chacha/vodka/tequila",
+    "price": 54.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/absolut_.webp"
+  },
+  {
+    "name": "Adjarian Khachapuri",
+    "category": "Pastry",
+    "price": 20.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/acharuli_xachapuri.webp"
+  },
+  {
+    "name": "Adjika",
+    "category": "Side dishes/sauces",
+    "price": 2.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Aleksandrouli, GLEKHURI",
+    "category": "Wine",
+    "price": 71.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/TV_Glekhuri_Aleksandrouli-Qvevri_Limited-Edition.webp"
+  },
+  {
+    "name": "Althaus Tea, Brewed",
+    "category": "Hot drinks",
+    "price": 13.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/brewed-tea-althaus-2.webp"
+  },
+  {
+    "name": "Althaus Tea, Tea Bag",
+    "category": "Hot drinks",
+    "price": 5.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/tea-althaus.webp"
+  },
+  {
+    "name": "AMARETTO DISARONNO",
+    "category": "Other alcohol",
+    "price": 11.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/disaronno.webp"
+  },
+  {
+    "name": "Americano",
+    "category": "Hot drinks",
+    "price": 6.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/americano3.webp"
+  },
+  {
+    "name": "ASKANELI 5*",
+    "category": "Other alcohol",
+    "price": 6.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/askaneli-5.webp"
+  },
+  {
+    "name": "ASKANELI VS",
+    "category": "Other alcohol",
+    "price": 7.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/askaneli-vs.webp"
+  },
+  {
+    "name": "ASKANELI VSOP",
+    "category": "Other alcohol",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/askaneli-vsop.webp"
+  },
+  {
+    "name": "ASKANELI XO",
+    "category": "Other alcohol",
+    "price": 18.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/askaneli-xo2.webp"
+  },
+  {
+    "name": "Assorted fresh herbs",
+    "category": "Starters",
+    "price": 14.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/mcvanilis_asorti.webp"
+  },
+  {
+    "name": "Assorted Fruit Platter",
+    "category": "Dessert",
+    "price": 35.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Fruit_Assortment_Special.webp"
+  },
+  {
+    "name": "Assorted Georgian Sausages",
+    "category": "Main dishes",
+    "price": 37.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/qartuli_sosisis_asorti2.webp"
+  },
+  {
+    "name": "Assorted marinated vegetables",
+    "category": "Starters",
+    "price": 16.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/mjavis_asorti.webp"
+  },
+  {
+    "name": "Assorted Mtsvadi",
+    "category": "Main dishes",
+    "price": 125.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/mcvadis_asorti-w.webp"
+  },
+  {
+    "name": "Assortment of Pkhali",
+    "category": "Starters",
+    "price": 25.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/fxalis_asorti-w.webp"
+  },
+  {
+    "name": "B-52",
+    "category": "Cocktail",
+    "price": 14.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/b52.webp"
+  },
+  {
+    "name": "BACARDI",
+    "category": "Other alcohol",
+    "price": 7.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/bacardi.webp"
+  },
+  {
+    "name": "BAILEYS",
+    "category": "Other alcohol",
+    "price": 7.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/baileys.webp"
+  },
+  {
+    "name": "Ballantine's",
+    "category": "Other alcohol",
+    "price": 7.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/ballantines.webp"
+  },
+  {
+    "name": "Balsamic Sauce",
+    "category": "Side dishes/sauces",
+    "price": 3.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Barbecue Sauce",
+    "category": "Side dishes/sauces",
+    "price": 6.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Barbecue Shrimp",
+    "category": "Main dishes",
+    "price": 33.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/krevetebis_barbeqiu.webp"
+  },
+  {
+    "name": "Bazhe (Georgian walnut sauce)",
+    "category": "Starters",
+    "price": 11.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/baje_1-2.webp"
+  },
+  {
+    "name": "Bean in a Clay Pot",
+    "category": "Main dishes",
+    "price": 13.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/lobio_qotanshi.webp"
+  },
+  {
+    "name": "Beef Khinkali",
+    "category": "Khinkali",
+    "price": 2.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/mtiuluriw.webp"
+  },
+  {
+    "name": "Beef Medallions",
+    "category": "Main dishes",
+    "price": 44.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/medalionebi-w.webp"
+  },
+  {
+    "name": "BEEFEATER",
+    "category": "Other alcohol",
+    "price": 8.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/beefeater2.webp"
+  },
+  {
+    "name": "BELUGA",
+    "category": "Chacha/vodka/tequila",
+    "price": 143.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/beluga_2.webp"
+  },
+  {
+    "name": "BERNARD Dark 1lt.",
+    "category": "Beer",
+    "price": 26.6,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/bernard_dark_1lt.webp"
+  },
+  {
+    "name": "BERNARD Dark Beer",
+    "category": "Beer",
+    "price": 13.6,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/bernard-dark-3.webp"
+  },
+  {
+    "name": "BERNARD IPA",
+    "category": "Beer",
+    "price": 12.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/bernard-ipa-2.webp"
+  },
+  {
+    "name": "BERNARD Lager 1lt.",
+    "category": "Beer",
+    "price": 24.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/bernard-1lt-2.webp"
+  },
+  {
+    "name": "BERNARD Lager Beer",
+    "category": "Beer",
+    "price": 12.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/bernard_lager-3.webp"
+  },
+  {
+    "name": "Black Russian",
+    "category": "Cocktail",
+    "price": 15.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/black-russian.webp"
+  },
+  {
+    "name": "Bloody Mary",
+    "category": "Cocktail",
+    "price": 14.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Bloody-Mary.webp"
+  },
+  {
+    "name": "Boiled Hen",
+    "category": "Main dishes",
+    "price": 55.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/moxarshuli_dedali.webp"
+  },
+  {
+    "name": "Boiled Potatoes",
+    "category": "Side dishes/sauces",
+    "price": 10.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/moxarshuli_kartofili-w.webp"
+  },
+  {
+    "name": "Boiled tongue",
+    "category": "Starters",
+    "price": 15.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/beef_tongue_boiled.webp"
+  },
+  {
+    "name": "Boiled veal shank / shoulder",
+    "category": "Starters",
+    "price": 29.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/moxarsahuli_xbos_kanchi_bechi.webp"
+  },
+  {
+    "name": "Boiled young pork",
+    "category": "Starters",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/moxarshuli_burvaki.webp"
+  },
+  {
+    "name": "BOMBAY SAPPHIRE",
+    "category": "Other alcohol",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/bombay-saphire.webp"
+  },
+  {
+    "name": "Cabernet-Saperavi, TELIANI VALLEY",
+    "category": "Wine",
+    "price": 44.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/TV_Cabernet-Saperavi.webp"
+  },
+  {
+    "name": "Caesar salad",
+    "category": "Cold dishes / salads",
+    "price": 28.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/cezari_qatmit-w.webp"
+  },
+  {
+    "name": "Caipiroska",
+    "category": "Cocktail",
+    "price": 14.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Caipiroska.webp"
+  },
+  {
+    "name": "Cappuccino",
+    "category": "Hot drinks",
+    "price": 8.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/capuchino2.webp"
+  },
+  {
+    "name": "Captain Morgan",
+    "category": "Other alcohol",
+    "price": 7.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/captain-morgan.webp"
+  },
+  {
+    "name": "CELSIUS",
+    "category": "Chacha/vodka/tequila",
+    "price": 28.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/celsius-2.webp"
+  },
+  {
+    "name": "Chacha Gold, ASKANELI",
+    "category": "Chacha/vodka/tequila",
+    "price": 40.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/chacha_askaneli_gold.webp"
+  },
+  {
+    "name": "Chacha Gold, TELIANI VALLEY",
+    "category": "Chacha/vodka/tequila",
+    "price": 54.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/chacha_teliani_goldr.webp"
+  },
+  {
+    "name": "Chacha Platinum, ASKANELI",
+    "category": "Chacha/vodka/tequila",
+    "price": 40.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/chacha_askaneli_platinium.webp"
+  },
+  {
+    "name": "Chacha Silver, TELIANI VALLEY",
+    "category": "Chacha/vodka/tequila",
+    "price": 49.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/chacha_teliani_sylver_.webp"
+  },
+  {
+    "name": "Chacha, CHELTI (Classic)",
+    "category": "Chacha/vodka/tequila",
+    "price": 45.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/chacha_chelti.webp"
+  },
+  {
+    "name": "Chacha, CHELTI (Oak-aged)",
+    "category": "Chacha/vodka/tequila",
+    "price": 45.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/chacha_chelti_mukha.webp"
+  },
+  {
+    "name": "Chacha, NEKRESI (Classic)",
+    "category": "Chacha/vodka/tequila",
+    "price": 28.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/chacha_nekresi_.webp"
+  },
+  {
+    "name": "Chacha, NEKRESI (Oak-aged)",
+    "category": "Chacha/vodka/tequila",
+    "price": 28.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/chacha_nekresi_mukhis_2.webp"
+  },
+  {
+    "name": "Chakapuli with Veal / Lamb",
+    "category": "Main dishes",
+    "price": 32.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/chaqapuli.webp"
+  },
+  {
+    "name": "Chashushuli (Beef Stew)",
+    "category": "Main dishes",
+    "price": 32.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/xbos_chashushuli-w.webp"
+  },
+  {
+    "name": "Cheese board",
+    "category": "Starters",
+    "price": 32.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/kvelis_asorti.webp"
+  },
+  {
+    "name": "Cheese Khinkali",
+    "category": "Khinkali",
+    "price": 2.4,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/xinkali_kartoplis-w.webp"
+  },
+  {
+    "name": "Cheese Sauce",
+    "category": "Side dishes/sauces",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Cheese Soup",
+    "category": "Soups",
+    "price": 19.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/kvelis_kremsupi.webp"
+  },
+  {
+    "name": "Cheesecake",
+    "category": "Dessert",
+    "price": 13.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Cheesecake.webp"
+  },
+  {
+    "name": "Cherry-Filled Dumplings",
+    "category": "Pastry",
+    "price": 13.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/varenikebi_1.webp"
+  },
+  {
+    "name": "Chicken Gizzards on a Clay Pan",
+    "category": "Main dishes",
+    "price": 19.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/qatmis_kucebi-w.webp"
+  },
+  {
+    "name": "Chicken Kebab",
+    "category": "Main dishes",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/qatmis_qababi-w.webp"
+  },
+  {
+    "name": "Chicken Kebab with Sulguni Cheese",
+    "category": "Main dishes",
+    "price": 19.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/qatmis_qababi.jpg"
+  },
+  {
+    "name": "Chicken Liver on a Clay Pan",
+    "category": "Main dishes",
+    "price": 19.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/qatmis_jigari.webp"
+  },
+  {
+    "name": "Chicken Mtsvadi (Georgian barbecue)",
+    "category": "Main dishes",
+    "price": 18.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/qatmis_mcvadi.webp"
+  },
+  {
+    "name": "Chicken salad",
+    "category": "Cold dishes / salads",
+    "price": 19.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/salati_qatmis-w.webp"
+  },
+  {
+    "name": "Chicken Tabaka",
+    "category": "Main dishes",
+    "price": 34.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/tabaka_shemcvari-w.webp"
+  },
+  {
+    "name": "Chicken wings",
+    "category": "Main dishes",
+    "price": 25.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/qatmis_prtebi-w.webp"
+  },
+  {
+    "name": "Chikhirtma Chiken soup",
+    "category": "Soups",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/chixirtma.webp"
+  },
+  {
+    "name": "CHIVAS REGAL",
+    "category": "Other alcohol",
+    "price": 12.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Chivas-Regal.webp"
+  },
+  {
+    "name": "Chizhi-Pizhi (Scrambled Eggs with Tomatoes)",
+    "category": "Breakfast",
+    "price": 22.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/chiji-w.webp"
+  },
+  {
+    "name": "Chven, SOLOMNISHVILI",
+    "category": "Wine",
+    "price": 67.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/solomnishvili_chven.webp"
+  },
+  {
+    "name": "Chvishtari",
+    "category": "Pastry",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/chvishtari-1-w.webp"
+  },
+  {
+    "name": "Coca-Cola",
+    "category": "Non-alcoholic beverages",
+    "price": 4.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/coca-cola.webp"
+  },
+  {
+    "name": "COINTREAU",
+    "category": "Other alcohol",
+    "price": 11.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Cointreau.webp"
+  },
+  {
+    "name": "Compote",
+    "category": "Non-alcoholic beverages",
+    "price": 18.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/kompoti.webp"
+  },
+  {
+    "name": "Cordon Bleu",
+    "category": "Main dishes",
+    "price": 35.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/kordon-w.webp"
+  },
+  {
+    "name": "Cream Soup – Tomato / Mushroom",
+    "category": "Soups",
+    "price": 14.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/tomatis_sokos_kremsupi.webp"
+  },
+  {
+    "name": "Crepes with Meat / Sulguni Cheese",
+    "category": "Pastry",
+    "price": 15.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/yvelis_blinebi-w.webp"
+  },
+  {
+    "name": "Cubalibre",
+    "category": "Cocktail",
+    "price": 15.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Cuba_libre_2.webp"
+  },
+  {
+    "name": "Cucumber-tomato salad",
+    "category": "Cold dishes / salads",
+    "price": 14.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/kitri_pomidvris_salati-w.webp"
+  },
+  {
+    "name": "Cucumber-tomato salad with walnuts",
+    "category": "Cold dishes / salads",
+    "price": 16.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/kitri_pomidvris_salati_nigvzit-w.webp"
+  },
+  {
+    "name": "DANZKA",
+    "category": "Chacha/vodka/tequila",
+    "price": 45.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/danzka.webp"
+  },
+  {
+    "name": "DANZKA CURRANT",
+    "category": "Chacha/vodka/tequila",
+    "price": 67.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/danzka_currant-3.webp"
+  },
+  {
+    "name": "Dark Bread",
+    "category": "Pastry",
+    "price": 4.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/puri_shavi-w.webp"
+  },
+  {
+    "name": "Eggplant with walnuts",
+    "category": "Starters",
+    "price": 15.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/badrijani_nigvzit.webp"
+  },
+  {
+    "name": "Espresso",
+    "category": "Hot drinks",
+    "price": 6.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/espresso.webp"
+  },
+  {
+    "name": "European cheese board",
+    "category": "Starters",
+    "price": 55.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/evropuli_kvelis_asorti.webp"
+  },
+  {
+    "name": "Factory-made cheese",
+    "category": "Starters",
+    "price": 15.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/kveli_qarxnuli.webp"
+  },
+  {
+    "name": "FINLANDIA",
+    "category": "Chacha/vodka/tequila",
+    "price": 48.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/finlandia1.webp"
+  },
+  {
+    "name": "Fish Steak",
+    "category": "Main dishes",
+    "price": 48.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/Tevzis-w.webp"
+  },
+  {
+    "name": "Frankfurter Sausage",
+    "category": "Main dishes",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/frankfurteri.webp"
+  },
+  {
+    "name": "Frappuccino",
+    "category": "Hot drinks",
+    "price": 15.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/frapuchino.webp"
+  },
+  {
+    "name": "French Fries",
+    "category": "Side dishes/sauces",
+    "price": 9.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/fri.webp"
+  },
+  {
+    "name": "French-Style Chicken",
+    "category": "Main dishes",
+    "price": 32.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/qaTami_frangulad-w.webp"
+  },
+  {
+    "name": "Fresh",
+    "category": "Non-alcoholic beverages",
+    "price": 15.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/fresh-1.webp"
+  },
+  {
+    "name": "Fresh Potatoes",
+    "category": "Side dishes/sauces",
+    "price": 13.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/axali_kartofili-w.webp"
+  },
+  {
+    "name": "Fresh Tkemali",
+    "category": "Side dishes/sauces",
+    "price": 3.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Fried Shrimp",
+    "category": "Main dishes",
+    "price": 21.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Fried_shrimps-w.webp"
+  },
+  {
+    "name": "Fried Sulguni Cheese",
+    "category": "Main dishes",
+    "price": 20.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/sulguni_shemcvari.webp"
+  },
+  {
+    "name": "Fried Sulguni Cheese with Eggs and Tomatoes",
+    "category": "Breakfast",
+    "price": 23.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/sulguni-kvercxit-w.webp"
+  },
+  {
+    "name": "Fried Trout",
+    "category": "Main dishes",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/kalmaxi-w.webp"
+  },
+  {
+    "name": "Garlic Croutons",
+    "category": "Starters",
+    "price": 4.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/nivriani-puri-w.webp"
+  },
+  {
+    "name": "Gin Tonic",
+    "category": "Cocktail",
+    "price": 14.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Gin-tonic.webp"
+  },
+  {
+    "name": "GLENMORANGIE",
+    "category": "Other alcohol",
+    "price": 16.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/glenmorangie.webp"
+  },
+  {
+    "name": "Greek salad",
+    "category": "Cold dishes / salads",
+    "price": 25.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/berdznuli_salati-w.webp"
+  },
+  {
+    "name": "Green salad",
+    "category": "Cold dishes / salads",
+    "price": 18.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/mcvane_salati.webp"
+  },
+  {
+    "name": "GREY GOOSE",
+    "category": "Chacha/vodka/tequila",
+    "price": 153.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/grey-goose_2.webp"
+  },
+  {
+    "name": "Grilled Sausage",
+    "category": "Main dishes",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/sardeli_1.webp"
+  },
+  {
+    "name": "Grilled vegetables",
+    "category": "Main dishes",
+    "price": 22.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/bostneulis_mcvadi-w.webp"
+  },
+  {
+    "name": "Guda cheese",
+    "category": "Starters",
+    "price": 19.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/gudis_kveli.webp"
+  },
+  {
+    "name": "Hacker-Pschorr",
+    "category": "Beer",
+    "price": 14.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/hacker-pschor-2.webp"
+  },
+  {
+    "name": "Hacker-Pschorr 1lt.",
+    "category": "Beer",
+    "price": 28.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/hacker-pschor-1lt-4.webp"
+  },
+  {
+    "name": "Hennessy VSOP",
+    "category": "Other alcohol",
+    "price": 30.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Hennessy-vsop.webp"
+  },
+  {
+    "name": "Homestyle Fried Potatoes",
+    "category": "Side dishes/sauces",
+    "price": 11.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/kartopili_ojaxurad-w.webp"
+  },
+  {
+    "name": "Hot Chocolate",
+    "category": "Hot drinks",
+    "price": 10.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/hot-chocolate.webp"
+  },
+  {
+    "name": "House-made lemonade",
+    "category": "Non-alcoholic beverages",
+    "price": 11.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/sapirmo2.webp"
+  },
+  {
+    "name": "Hunter's Sausage",
+    "category": "Main dishes",
+    "price": 16.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/monadiruli_.webp"
+  },
+  {
+    "name": "Ice Cream",
+    "category": "Dessert",
+    "price": 7.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Ice_Cream.webp"
+  },
+  {
+    "name": "Iced Coffee",
+    "category": "Hot drinks",
+    "price": 10.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/tsivi-kava.webp"
+  },
+  {
+    "name": "Iced Coffee with Ice Cream",
+    "category": "Hot drinks",
+    "price": 13.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/tsivi-kava-nakinit2.webp"
+  },
+  {
+    "name": "Imeretian cheese",
+    "category": "Starters",
+    "price": 15.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/kveli_imeruli.webp"
+  },
+  {
+    "name": "Imeretian Khachapuri",
+    "category": "Pastry",
+    "price": 21.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/imeruli_xachapuri.webp"
+  },
+  {
+    "name": "Irish Coffee",
+    "category": "Hot drinks",
+    "price": 13.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/irish-coffee.webp"
+  },
+  {
+    "name": "JACK DANIEL'S",
+    "category": "Other alcohol",
+    "price": 10.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Jack-Daniels.webp"
+  },
+  {
+    "name": "Jagerbull",
+    "category": "Cocktail",
+    "price": 14.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/jager-bull.webp"
+  },
+  {
+    "name": "Jägermeister",
+    "category": "Other alcohol",
+    "price": 7.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Jaegermeister.webp"
+  },
+  {
+    "name": "JAMESON",
+    "category": "Other alcohol",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/jameson.webp"
+  },
+  {
+    "name": "JIM BEAM",
+    "category": "Other alcohol",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/jim-beam.webp"
+  },
+  {
+    "name": "JOHNNIE WALKER Black Label",
+    "category": "Other alcohol",
+    "price": 11.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/black-label-1.webp"
+  },
+  {
+    "name": "JOHNNIE WALKER Red Label",
+    "category": "Other alcohol",
+    "price": 7.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/johnnie-walker-red-2.webp"
+  },
+  {
+    "name": "Juice",
+    "category": "Non-alcoholic beverages",
+    "price": 6.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/tsveni_2.webp"
+  },
+  {
+    "name": "KAHLÚA",
+    "category": "Other alcohol",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/kahlua.webp"
+  },
+  {
+    "name": "Kakhetian Mtsvadi (Georgian barbecue)",
+    "category": "Main dishes",
+    "price": 23.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/kaxuri.jpg"
+  },
+  {
+    "name": "Kebab",
+    "category": "Main dishes",
+    "price": 19.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/qababi-w.webp"
+  },
+  {
+    "name": "Ketchup",
+    "category": "Side dishes/sauces",
+    "price": 3.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Khachapuri on a Skewer",
+    "category": "Pastry",
+    "price": 19.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/xachapuri_shamfurze-w2.webp"
+  },
+  {
+    "name": "Kharcho Soup",
+    "category": "Soups",
+    "price": 19.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/xarcho.webp"
+  },
+  {
+    "name": "Khashi (Traditional Georgian Tripe Soup)",
+    "category": "Soups",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/xashi.webp"
+  },
+  {
+    "name": "Khashlama (Georgian Boiled Meat Dish)",
+    "category": "Main dishes",
+    "price": 33.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/xashlama.webp"
+  },
+  {
+    "name": "Khashmi Saperavi, GLEKHURI",
+    "category": "Wine",
+    "price": 69.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/glekhuri-khashmi-qvevri.webp"
+  },
+  {
+    "name": "Khikhvi, CHELTI",
+    "category": "Wine",
+    "price": 48.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/chelti-kikhvi.webp"
+  },
+  {
+    "name": "Khikhvi, KINDZMARAULI MARANI",
+    "category": "Wine",
+    "price": 54.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Kindzmarauli_Marani_khikhvi.jpg"
+  },
+  {
+    "name": "Khinkali (Kalakuri / Mtiuluri)",
+    "category": "Khinkali",
+    "price": 2.3,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/qalaqur-w.webp"
+  },
+  {
+    "name": "Khinkali with potato",
+    "category": "Khinkali",
+    "price": 1.9,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/kartofilis_xinkali.webp"
+  },
+  {
+    "name": "Khvanchkara, TELIANI VALLEY",
+    "category": "Wine",
+    "price": 90.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/khvanchkara_2.webp"
+  },
+  {
+    "name": "Kindzmarauli, CHELTI",
+    "category": "Wine",
+    "price": 46.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/chelti-kindzmarauli.webp"
+  },
+  {
+    "name": "Kindzmarauli, KINDZMARAULI MARANI",
+    "category": "Wine",
+    "price": 50.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/kindzmarauli_Kindzmarauli.webp"
+  },
+  {
+    "name": "Kindzmarauli, TELAVI WINE CELLAR",
+    "category": "Wine",
+    "price": 46.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/kindzmarauli_telavi.webp"
+  },
+  {
+    "name": "Kindzmarauli, TELIANI VALLEY",
+    "category": "Wine",
+    "price": 45.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/kindzmarauli_2.webp"
+  },
+  {
+    "name": "KIRKE",
+    "category": "Chacha/vodka/tequila",
+    "price": 56.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/kirke.webp"
+  },
+  {
+    "name": "Kisi Mtsvane, TELIANI VALLEY",
+    "category": "Wine",
+    "price": 29.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/TV_Kisi_Mtsvane.webp"
+  },
+  {
+    "name": "Kisi Qvevri, CHELTI",
+    "category": "Wine",
+    "price": 62.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/chelti-kisi-qvevri.webp"
+  },
+  {
+    "name": "KOSKENKORVA",
+    "category": "Chacha/vodka/tequila",
+    "price": 45.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/koskenkorva1.webp"
+  },
+  {
+    "name": "Kubdari (Traditional Georgian Meat-Filled Bread)",
+    "category": "Pastry",
+    "price": 26.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/Kubdari-w.webp"
+  },
+  {
+    "name": "Kupati (Georgian Sausage)",
+    "category": "Main dishes",
+    "price": 20.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/kupati.webp"
+  },
+  {
+    "name": "Lamb Mtsvadi (Georgian barbecue)",
+    "category": "Main dishes",
+    "price": 35.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/batknis_mcvadi-w.webp"
+  },
+  {
+    "name": "Latte",
+    "category": "Hot drinks",
+    "price": 11.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/latte.webp"
+  },
+  {
+    "name": "Lavashi (Georgian bread)",
+    "category": "Pastry",
+    "price": 4.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/tonis_puri-w.webp"
+  },
+  {
+    "name": "Lemonade",
+    "category": "Non-alcoholic beverages",
+    "price": 4.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/limonati.webp"
+  },
+  {
+    "name": "Lenten Pizza",
+    "category": "Pastry",
+    "price": 20.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/pica_samarxvo-w.webp"
+  },
+  {
+    "name": "Lobiani",
+    "category": "Pastry",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/lobiani-1.webp"
+  },
+  {
+    "name": "Long Island Energy",
+    "category": "Cocktail",
+    "price": 25.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/long-island-energy-1.webp"
+  },
+  {
+    "name": "Long Island iced tea",
+    "category": "Cocktail",
+    "price": 24.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Long_island_icetea-1.webp"
+  },
+  {
+    "name": "MALIBU",
+    "category": "Other alcohol",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/malibu.webp"
+  },
+  {
+    "name": "Mama, SOLOMNISHVILI",
+    "category": "Wine",
+    "price": 49.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/solomnishvili_mama.webp"
+  },
+  {
+    "name": "Manavi, TELIANI VALLEY",
+    "category": "Wine",
+    "price": 22.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/manavi.webp"
+  },
+  {
+    "name": "Margarita",
+    "category": "Cocktail",
+    "price": 19.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/margarita.webp"
+  },
+  {
+    "name": "MARTINI",
+    "category": "Other alcohol",
+    "price": 8.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/martini.webp"
+  },
+  {
+    "name": "Masharapi",
+    "category": "Side dishes/sauces",
+    "price": 4.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Mayonnaise",
+    "category": "Side dishes/sauces",
+    "price": 3.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Mchadi",
+    "category": "Pastry",
+    "price": 4.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/mchadi-w.webp"
+  },
+  {
+    "name": "Megrelian Khachapuri",
+    "category": "Pastry",
+    "price": 25.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Megruli-w.webp"
+  },
+  {
+    "name": "Mexican Sauce",
+    "category": "Side dishes/sauces",
+    "price": 4.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Mexican-Style Potatoes",
+    "category": "Side dishes/sauces",
+    "price": 13.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/meqsikuri_kartopili-w.webp"
+  },
+  {
+    "name": "Milkshake",
+    "category": "Non-alcoholic beverages",
+    "price": 11.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Milkshakes.webp"
+  },
+  {
+    "name": "Mini Khinkali",
+    "category": "Khinkali",
+    "price": 1.9,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/xinklukebi-w.webp"
+  },
+  {
+    "name": "Mojito",
+    "category": "Cocktail",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Mojito.webp"
+  },
+  {
+    "name": "MONT BLANC",
+    "category": "Chacha/vodka/tequila",
+    "price": 157.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/mont_blanc_1lt.webp"
+  },
+  {
+    "name": "Mtsvane, SOLOMNISHVILI",
+    "category": "Wine",
+    "price": 78.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/solomnishvili_mtsvane.webp"
+  },
+  {
+    "name": "Mukuzani, TELAVI WINE CELLAR",
+    "category": "Wine",
+    "price": 46.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/mukuzani_telavi.webp"
+  },
+  {
+    "name": "Mukuzani, TELIANI VALLEY",
+    "category": "Wine",
+    "price": 47.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/TV_Mukuzani.webp"
+  },
+  {
+    "name": "Mushroom Chashushuli (Mushroom Stew)",
+    "category": "Main dishes",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/sokos_chashushuli.webp"
+  },
+  {
+    "name": "Mushroom Khinkali",
+    "category": "Khinkali",
+    "price": 2.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/xinkali_yvelis-w.webp"
+  },
+  {
+    "name": "Mushroom Ostri (Spicy Mushroom Stew)",
+    "category": "Main dishes",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/ostri.webp"
+  },
+  {
+    "name": "Mushroom Soup",
+    "category": "Soups",
+    "price": 14.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/sokos_supi.webp"
+  },
+  {
+    "name": "Mushrooms on a Clay Pan",
+    "category": "Main dishes",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/mushrooms-are-grilled-in-a-kets-w-1.webp"
+  },
+  {
+    "name": "Mushrooms with Sulguni Cheese on a Clay Pan",
+    "category": "Main dishes",
+    "price": 19.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/soko_kecze_sulgunit.webp"
+  },
+  {
+    "name": "Mustard",
+    "category": "Side dishes/sauces",
+    "price": 1.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Nabeghlavi",
+    "category": "Non-alcoholic beverages",
+    "price": 4.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Nabeglavi-1-1.webp"
+  },
+  {
+    "name": "Nadughi (Georgian whey cheese) with mint",
+    "category": "Starters",
+    "price": 13.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/nadugi_pitnit.webp"
+  },
+  {
+    "name": "NEMIROFF",
+    "category": "Chacha/vodka/tequila",
+    "price": 29.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/nemiroff-2.webp"
+  },
+  {
+    "name": "Ojakhuri (Fried Calf Meat and Potatoes)",
+    "category": "Main dishes",
+    "price": 32.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/ojaxuri.webp"
+  },
+  {
+    "name": "Ojakhuri (Fried Pork Meat and Potatoes)",
+    "category": "Main dishes",
+    "price": 25.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/IMG_7408.jpg"
+  },
+  {
+    "name": "Ojaleshi, TELAVI WINE CELLAR",
+    "category": "Wine",
+    "price": 46.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/ojaleshi_telavi.webp"
+  },
+  {
+    "name": "Olives",
+    "category": "Starters",
+    "price": 11.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/shavi_zetisxili.webp"
+  },
+  {
+    "name": "ONEGIN",
+    "category": "Chacha/vodka/tequila",
+    "price": 95.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Onegin_big.webp"
+  },
+  {
+    "name": "Ostri (Spicy Beef Stew)",
+    "category": "Main dishes",
+    "price": 23.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/ostri.webp"
+  },
+  {
+    "name": "Paulaner",
+    "category": "Beer",
+    "price": 14.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/paulaner-1.webp"
+  },
+  {
+    "name": "Paulaner 1lt.",
+    "category": "Beer",
+    "price": 28.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/paulaner-1lt-2.webp"
+  },
+  {
+    "name": "Paulaner 3lt.",
+    "category": "Beer",
+    "price": 80.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/paulaner-3.webp"
+  },
+  {
+    "name": "Peanuts",
+    "category": "Starters",
+    "price": 10.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/araxisi-4.webp"
+  },
+  {
+    "name": "Pelmeni in a Clay Pot",
+    "category": "Main dishes",
+    "price": 21.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/pelmeni_qotanshi.webp"
+  },
+  {
+    "name": "Pinacolada",
+    "category": "Cocktail",
+    "price": 18.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Pina_Colada.webp"
+  },
+  {
+    "name": "Pistachios",
+    "category": "Starters",
+    "price": 13.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/fistashka2.webp"
+  },
+  {
+    "name": "Pizza 4 Cheese pizza",
+    "category": "Pastry",
+    "price": 28.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/4_kvelis_pica.webp"
+  },
+  {
+    "name": "Pizza Margherita",
+    "category": "Pastry",
+    "price": 23.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/pica_margarita.webp"
+  },
+  {
+    "name": "Pizza mIx",
+    "category": "Pastry",
+    "price": 28.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/pica_miqsi.webp"
+  },
+  {
+    "name": "Pizza Peperoni",
+    "category": "Pastry",
+    "price": 25.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/peperoni-1.webp"
+  },
+  {
+    "name": "Pork Knuckle Served on a Wooden Board",
+    "category": "Main dishes",
+    "price": 120.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/kanchi_dafaze-w.webp"
+  },
+  {
+    "name": "Pork Knuckle with Adjika",
+    "category": "Main dishes",
+    "price": 67.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/kanchi_ajikit-w.webp"
+  },
+  {
+    "name": "Pork Liver on a Clay Pan",
+    "category": "Main dishes",
+    "price": 20.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/goris_jigari_kecze.webp"
+  },
+  {
+    "name": "Pork liver wrapped in caul fat",
+    "category": "Main dishes",
+    "price": 19.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/goris_jigari_badeqonshi-w.webp"
+  },
+  {
+    "name": "Pork Mtsvadi (Georgian barbecue)",
+    "category": "Main dishes",
+    "price": 21.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/goris_mcvadi-w.webp"
+  },
+  {
+    "name": "PROSECCO TOSTI",
+    "category": "Other alcohol",
+    "price": 50.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/prosecco_tosti.webp"
+  },
+  {
+    "name": "Pumpkin Seeds",
+    "category": "Starters",
+    "price": 12.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/gogris-marcvlebi-2.webp"
+  },
+  {
+    "name": "Quail",
+    "category": "Main dishes",
+    "price": 13.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/mckeri.webp"
+  },
+  {
+    "name": "Rachuli Lori (Traditional Georgian Smoked Pork Ham)",
+    "category": "Main dishes",
+    "price": 28.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/raculi_lori-w.webp"
+  },
+  {
+    "name": "Rachuli Lori Platter (Traditional Georgian Smoked Pork Ham)",
+    "category": "Main dishes",
+    "price": 49.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/rachuli_loris_dafa.webp"
+  },
+  {
+    "name": "RÉMY MARTIN VSOP",
+    "category": "Other alcohol",
+    "price": 25.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/remy-martin-vsop.webp"
+  },
+  {
+    "name": "Revolution, SOLOMNISHVILI",
+    "category": "Wine",
+    "price": 78.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/solomnishvili_revolution.webp"
+  },
+  {
+    "name": "Rkatsiteli House Wine 1lt.",
+    "category": "Wine",
+    "price": 25.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/chamosaxmeli_tetri_.jpg"
+  },
+  {
+    "name": "Rkatsiteli, TELAVI WINE CELLAR",
+    "category": "Wine",
+    "price": 25.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/rkatsiteli_shardone.webp"
+  },
+  {
+    "name": "Roasted Hazelnuts",
+    "category": "Starters",
+    "price": 12.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/tkhili-4.webp"
+  },
+  {
+    "name": "Rosé, CHELTI",
+    "category": "Wine",
+    "price": 35.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/2024-rose_.webp"
+  },
+  {
+    "name": "Royal Khachapuri",
+    "category": "Pastry",
+    "price": 29.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Samefo-w.webp"
+  },
+  {
+    "name": "Saesar salad with shrimps",
+    "category": "Cold dishes / salads",
+    "price": 32.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/cezari_krevetebit-w.webp"
+  },
+  {
+    "name": "Salad \"Bernard\"",
+    "category": "Cold dishes / salads",
+    "price": 29.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/salati_bernardi-w.webp"
+  },
+  {
+    "name": "Salmon in Georgian Coriander-Vinegar Sauce",
+    "category": "Main dishes",
+    "price": 22.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/oraguli_qinzmarshi-w.webp"
+  },
+  {
+    "name": "Salmon salad",
+    "category": "Cold dishes / salads",
+    "price": 39.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/oragulis-salati-w.webp"
+  },
+  {
+    "name": "Salmon Skewers",
+    "category": "Main dishes",
+    "price": 39.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/siomga-shampurze-w.webp"
+  },
+  {
+    "name": "Salmon Ukha (Traditional Fish Soup)",
+    "category": "Soups",
+    "price": 21.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/ukha_1.webp"
+  },
+  {
+    "name": "Saperavi House Wine 1lt.",
+    "category": "Wine",
+    "price": 25.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/chamosasxmeli_witeli_.jpg"
+  },
+  {
+    "name": "Saperavi Rosé, TELIANI VALLEY",
+    "category": "Wine",
+    "price": 27.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/TV_Saperavi_Rose_-dry.webp"
+  },
+  {
+    "name": "Saperavi, CHELTI",
+    "category": "Wine",
+    "price": 44.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/chelti-saperavi.webp"
+  },
+  {
+    "name": "Saperavi, TELAVI WINE CELLAR",
+    "category": "Wine",
+    "price": 32.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/saperavi_telavi.webp"
+  },
+  {
+    "name": "Saperavi, TELIANI VALLEY",
+    "category": "Wine",
+    "price": 31.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/TV_Saperavi.webp"
+  },
+  {
+    "name": "SARAJISHVILI 5*",
+    "category": "Other alcohol",
+    "price": 7.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/sarajishvili-5.webp"
+  },
+  {
+    "name": "SARAJISHVILI VS",
+    "category": "Other alcohol",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/sarajishvili_VS.webp"
+  },
+  {
+    "name": "SARAJISHVILI VSOP",
+    "category": "Other alcohol",
+    "price": 13.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/sarajishvili_vsop2.webp"
+  },
+  {
+    "name": "SARAJISHVILI XO",
+    "category": "Other alcohol",
+    "price": 30.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/sarajishvili-XO.webp"
+  },
+  {
+    "name": "Satsebeli",
+    "category": "Side dishes/sauces",
+    "price": 3.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Sbornaya Solyanka",
+    "category": "Soups",
+    "price": 18.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/03/sbornaia-w.webp"
+  },
+  {
+    "name": "Sex on The Beach",
+    "category": "Cocktail",
+    "price": 18.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/sex-on-the-beach.webp"
+  },
+  {
+    "name": "Shkmeruli (Georgian Chicken in Garlic Cream Sauce)",
+    "category": "Main dishes",
+    "price": 37.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/shqmeruli.webp"
+  },
+  {
+    "name": "Smoked ribs",
+    "category": "Main dishes",
+    "price": 25.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/shebolili_nekni.webp"
+  },
+  {
+    "name": "Smoked Sulguni cheese",
+    "category": "Starters",
+    "price": 18.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/shebolili_sulguni.webp"
+  },
+  {
+    "name": "Sour Cream",
+    "category": "Side dishes/sauces",
+    "price": 3.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Special Iveria Sausage",
+    "category": "Main dishes",
+    "price": 15.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/speciveria_2.webp"
+  },
+  {
+    "name": "Spinach with walnuts",
+    "category": "Starters",
+    "price": 14.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/ispanaxi_nigvzit.webp"
+  },
+  {
+    "name": "STOLICHNAYA",
+    "category": "Chacha/vodka/tequila",
+    "price": 40.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/stolichnaya1.webp"
+  },
+  {
+    "name": "STROH",
+    "category": "Other alcohol",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/stroh80.webp"
+  },
+  {
+    "name": "Sulguni cheese",
+    "category": "Starters",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/sulguni-w.webp"
+  },
+  {
+    "name": "Sweet Sauce",
+    "category": "Side dishes/sauces",
+    "price": 4.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Tabasco",
+    "category": "Side dishes/sauces",
+    "price": 1.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Tatariakhni (Beef Broth Soup)",
+    "category": "Soups",
+    "price": 18.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/tatariaxli-w.webp"
+  },
+  {
+    "name": "TEACHER'S",
+    "category": "Other alcohol",
+    "price": 6.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/teachers2.webp"
+  },
+  {
+    "name": "Tequila Silver / Gold",
+    "category": "Other alcohol",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/tequila_silver_gold.webp"
+  },
+  {
+    "name": "THE FAMOUS GROUSE",
+    "category": "Other alcohol",
+    "price": 8.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/famous-grouse.webp"
+  },
+  {
+    "name": "THE MACALLAN",
+    "category": "Other alcohol",
+    "price": 34.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/macallan.webp"
+  },
+  {
+    "name": "Tiramisu",
+    "category": "Dessert",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Tiramisu-1.webp"
+  },
+  {
+    "name": "Tkemali",
+    "category": "Side dishes/sauces",
+    "price": 3.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Bernard-Pub.webp"
+  },
+  {
+    "name": "Tongue salad",
+    "category": "Cold dishes / salads",
+    "price": 20.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/enis_salati.webp"
+  },
+  {
+    "name": "Tsinandali, TELIANI VALLEY",
+    "category": "Wine",
+    "price": 26.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/TV_Tsinandali.webp"
+  },
+  {
+    "name": "Tsitska-Krakhuna, CHELTI",
+    "category": "Wine",
+    "price": 48.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/chelti-tsitska-krakhuna.webp"
+  },
+  {
+    "name": "Turkish Coffee",
+    "category": "Hot drinks",
+    "price": 4.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/turkuli2.webp"
+  },
+  {
+    "name": "Tvishi, TELIANI VALLEY",
+    "category": "Wine",
+    "price": 62.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/Tvishi_2.webp"
+  },
+  {
+    "name": "Vanilla Milkshake",
+    "category": "Non-alcoholic beverages",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/Vanilla-Milkshake.webp"
+  },
+  {
+    "name": "Veal Mtsvadi (Georgian barbecue)",
+    "category": "Main dishes",
+    "price": 33.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/04/xbos-mtsvadi-w.webp"
+  },
+  {
+    "name": "Veal Ribs with Adjika",
+    "category": "Main dishes",
+    "price": 42.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/xbos_nekni_ajikit-w.webp"
+  },
+  {
+    "name": "Veggie salad",
+    "category": "Cold dishes / salads",
+    "price": 18.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/vegeterianuli_salati.webp"
+  },
+  {
+    "name": "Water MTIS",
+    "category": "Non-alcoholic beverages",
+    "price": 3.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/mtis21.webp"
+  },
+  {
+    "name": "White Russian",
+    "category": "Cocktail",
+    "price": 17.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/white-russian.webp"
+  },
+  {
+    "name": "Winemaker’s Choice, KINDZMARAULI MARANI",
+    "category": "Wine",
+    "price": 40.5,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/KM_Winemakers-selection.webp"
+  },
+  {
+    "name": "XENTA ABSENTA",
+    "category": "Other alcohol",
+    "price": 9.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2026/10/absent2.webp"
+  },
+  {
+    "name": "XL Energy Drink",
+    "category": "Non-alcoholic beverages",
+    "price": 8.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/xl-1-2-2.webp"
+  },
+  {
+    "name": "XL Vodka",
+    "category": "Cocktail",
+    "price": 14.0,
+    "inStock": true,
+    "icon": "https://pub.bernard.ge/wp-content/uploads/2025/12/XL_vodka.webp"
+  }
+]
