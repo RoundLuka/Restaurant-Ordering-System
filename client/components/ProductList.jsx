@@ -141,7 +141,7 @@ export default function ProductList() {
                                     </div>
                                     <div className="quantity-controls">
                                         <button onClick={() => changeQuantity(product._id, -1)} aria-label={`Remove one ${product.name}`}>−</button>
-                                        <span>{cart[product._id]}</span>
+                                        <input type="number" min="1" step="1" value={cart[product._id]} aria-label={`Quantity of ${product.name}`} onChange={(e) => {const quantity = Number(e.target.value); if (Number.isInteger(quantity) && quantity > 0) changeQuantity(product._id, quantity - cart[product._id])}} />
                                         <button onClick={() => changeQuantity(product._id, 1)} aria-label={`Add one ${product.name}`} disabled={product.inStock === false}>+</button>
                                     </div>
                                 </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, use } from "react";
+import { Suspense, use, useState } from "react";
 import Link from "next/link";
 import useProduct from "../../../context/ProductContext";
 import useCart from "../../../context/CartContext";
@@ -13,6 +13,7 @@ function ProductPageContent({ params }) {
     const { products, loading } = useProduct();
     const { changeQuantity, cart } = useCart();
     const { user } = useAuth();
+    const [quantity, setQuantity] = useState(1);
     const product = products.find((prod) => String(prod._id) === id);
 
     if (loading) {
@@ -34,9 +35,14 @@ function ProductPageContent({ params }) {
                     <p className="detail-price">{formatPrice(product.price)}</p>
                     <p className="muted">{product.inStock === false ? "Currently unavailable" : "Available to order"}</p>
                     {(!user || user.role === "Customer") && (
-                        <button className="btn btn-primary" disabled={product.inStock === false} onClick={() => changeQuantity(product._id, 1)}>{cart[product._id] ? `Add more (${cart[product._id]} in cart)` : "Add to cart"}</button>
+                        <>
+                            <label className="amount-field">Quantity<input className="field" type="number" min="1" max="99" step="1" value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
+                            <div className="detail-actions">
+                                <button className="btn btn-primary" disabled={product.inStock === false || !Number.isInteger(Number(quantity)) || Number(quantity) < 1 || Number(quantity) > 99} onClick={() => changeQuantity(product._id, Number(quantity))}>Add to cart · {formatPrice(product.price * Number(quantity))}</button>
+                                <Link href="/#your-order" className="btn btn-secondary">View cart{cart[product._id] ? ` (${cart[product._id]})` : ""}</Link>
+                            </div>
+                        </>
                     )}
-                    <Link href="/#your-order" className="btn btn-secondary">View cart</Link>
                 </div>
             </article>
         </main>
