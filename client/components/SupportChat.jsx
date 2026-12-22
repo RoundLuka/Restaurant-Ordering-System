@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
 import { toast } from "react-toastify";
 import API_URL from "../lib/api";
+import SupportIcon from "./SupportIcon";
 
 function getId(value) {
     if (value && typeof value === "object") {
@@ -302,7 +303,7 @@ export default function SupportChat({ customerId, user, staff = false, customerN
             <header className="flex items-center justify-between gap-4 border-b border-stone-100 px-5 py-4 sm:px-6">
                 <div className="flex min-w-0 items-center gap-3">
                     <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-lg text-emerald-800">
-                        ✳
+                        <SupportIcon className="size-6" />
                     </span>
 
                     <div className="min-w-0">
@@ -332,7 +333,7 @@ export default function SupportChat({ customerId, user, staff = false, customerN
                 {!loading && messages.length === 0 && (
                     <div className="grid min-h-72 content-center justify-items-center px-4 text-center">
                         <span className="mb-3 grid size-14 place-items-center rounded-2xl bg-emerald-50 text-2xl text-emerald-800">
-                            ✉
+                            <SupportIcon className="size-7" />
                         </span>
 
                         <h3 className="text-base font-semibold text-stone-900">

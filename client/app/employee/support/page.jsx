@@ -5,6 +5,7 @@ import Link from "next/link";
 import { toast } from "react-toastify";
 import useAuth from "../../../context/AuthContext";
 import SupportChat from "../../../components/SupportChat";
+import SupportIcon from "../../../components/SupportIcon";
 
 export default function EmployeeSupportPage() {
     const { user, authLoading } = useAuth();
@@ -159,7 +160,7 @@ export default function EmployeeSupportPage() {
                         {!loading && threads.length === 0 && (
                             <div className="px-4 py-10 text-center">
                                 <span className="mx-auto grid size-11 place-items-center rounded-2xl bg-stone-50 text-xl text-stone-400">
-                                    ✉
+                                    <SupportIcon className="size-6" />
                                 </span>
 
                                 <p className="mt-3 text-sm font-medium text-stone-700">
@@ -232,7 +233,7 @@ export default function EmployeeSupportPage() {
                         <div className="grid min-h-[560px] place-items-center rounded-3xl border border-dashed border-stone-300 bg-white/70 px-6 text-center">
                             <div>
                                 <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-emerald-50 text-2xl text-emerald-800">
-                                    ✳
+                                    <SupportIcon className="size-7" />
                                 </span>
 
                                 <h2 className="mt-4 text-lg font-semibold text-stone-900">
