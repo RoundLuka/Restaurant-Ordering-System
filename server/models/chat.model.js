@@ -3,12 +3,12 @@ const mongoose = require('mongoose');
 const messageSchema = new mongoose.Schema({
     sender: {
         type: mongoose.Types.ObjectId,
-        ref: "User",
+        ref: "users",
         required: true
     },
     customer: {
         type: mongoose.Types.ObjectId,
-        ref: "User",
+        ref: "users",
         required: [true, "Customer is required"]
     },
     content: {

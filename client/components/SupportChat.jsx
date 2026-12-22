@@ -404,7 +404,6 @@ export default function SupportChat({ customerId, user, staff = false, customerN
                         className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-emerald-800 px-4 text-sm font-semibold text-white transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {sending ? "Sending…" : "Send"}
-                        {!sending && <span aria-hidden="true">↗</span>}
                     </button>
                 </div>
 
