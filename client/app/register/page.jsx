@@ -1,17 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import useAuth from "../../context/AuthContext";
 
 export default function RegisterPage() {
-    const { register, verify, resendVerification } = useAuth();
+    const { register, verify, resendVerification, user, authLoading } = useAuth();
     const router = useRouter();
     const [email, setEmail] = useState("");
     const [codeSent, setCodeSent] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isResending, setIsResending] = useState(false);
+
+    useEffect(() => {
+        if (user) {
+            router.replace(user.role === "Admin" ? '/admin' : user.role === "Employee" ? '/employee' : '/');
+        }
+    }, [user, router]);
 
     async function handleRegister (e) {
         e.preventDefault();
@@ -66,6 +72,8 @@ export default function RegisterPage() {
             setIsResending(false)
         }
     }
+
+    if (authLoading || user) return null;
 
     if (codeSent) {
         return (

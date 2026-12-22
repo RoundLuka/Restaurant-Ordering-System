@@ -2,13 +2,19 @@
 
 import useAuth from "../../context/AuthContext";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 export default function LoginPage() {
-    const { login } = useAuth();
+    const { login, user, authLoading } = useAuth();
     const router = useRouter();
     const [isSubmitting, setIsSubmitting] = useState(false);
+
+    useEffect(() => {
+        if (user) {
+            router.replace(user.role === "Admin" ? '/admin' : user.role === "Employee" ? '/employee' : '/');
+        }
+    }, [user, router]);
 
     async function handleLogin (e) {
         e.preventDefault();
@@ -21,16 +27,13 @@ export default function LoginPage() {
         setIsSubmitting(true)
 
         try {
-            const user = await login(data)
-            if (user) {
-                if (user.role === "Admin") router.push('/admin')
-                else if (user.role === "Employee") router.push('/employee')
-                else router.push('/')
-            }
+            await login(data)
         } finally {
             setIsSubmitting(false)
         }
     }
+
+    if (authLoading || user) return null;
 
     return (
         <main className="auth-shell">

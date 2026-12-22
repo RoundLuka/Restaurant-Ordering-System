@@ -20,9 +20,9 @@ const Navbar = () => {
                     <>
                         {user.role === "Customer" && <Link href='/orders'>My orders</Link>}
                         {(user.role === "Employee" || user.role === "Admin") && (
-                            <Link href='/employee'>Orders</Link>
+                            <Link href='/employee'>Employee panel</Link>
                         )}
-                        {user.role === "Admin" && <Link href='/admin'>Manage menu</Link>}
+                        {user.role === "Admin" && <Link href='/admin'>Admin panel</Link>}
                         <button className="nav-logout" onClick={logout}>Log out</button>
                     </>
                 ) : !authLoading && (
