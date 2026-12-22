@@ -191,6 +191,18 @@ const getCurrentUser = catchAsync(async (req, res, next) => {
     })
 });
 
+const getSocketToken = catchAsync(async (req, res) => {
+    const token = jwt.sign({
+        id: req.userId,
+        purpose: 'socket'
+    }, process.env.JWT_SECRET, { expiresIn: '1h' });
+
+    res.status(200).json({
+        status: 'success',
+        token
+    });
+});
+
 const logout = (req, res) => {
     res.clearCookie('authToken', {
         sameSite: 'lax',
@@ -204,4 +216,4 @@ const logout = (req, res) => {
     })
 }
 
-module.exports = {register, signup: register, login, verify, resendVerification, getCurrentUser, logout}
+module.exports = {register, signup: register, login, verify, resendVerification, getCurrentUser, getSocketToken, logout}

@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const Order = require("../models/orders.model");
 const Product = require("../models/product.model");
+const User = require("../models/user.model");
 
 const createOrder = async (req, res, next) => {
     try {
@@ -145,4 +146,69 @@ const updateOrderStatus = async (req, res, next) => {
     }
 };
 
-module.exports = { createOrder, getOrders, updateOrderStatus };
+const getAdminStatistics = async (req, res, next) => {
+    try {
+        const startDate = new Date();
+        startDate.setUTCHours(0, 0, 0, 0);
+        startDate.setUTCDate(startDate.getUTCDate() - 6);
+
+        const [customerCount, orderCount, completedIncome, statusRows, dailyRows] = await Promise.all([
+            User.countDocuments({role: 'Customer'}),
+            Order.countDocuments(),
+            Order.aggregate([
+                {$match: {status: 'Completed'}},
+                {$group: {_id: null, total: {$sum: '$total'}}}
+            ]),
+            Order.aggregate([
+                {$group: {_id: '$status', count: {$sum: 1}}}
+            ]),
+            Order.aggregate([
+                {$match: {createdAt: {$gte: startDate}}},
+                {$group: {
+                    _id: {$dateToString: {format: '%Y-%m-%d', date: '$createdAt', timezone: 'UTC'}},
+                    orders: {$sum: 1},
+                    income: {$sum: {$cond: [{$eq: ['$status', 'Completed']}, '$total', 0]}}
+                }},
+                {$sort: {_id: 1}}
+            ])
+        ]);
+
+        const statusCounts = {
+            'Awaiting Approval': 0,
+            Pending: 0,
+            Completed: 0,
+            Rejected: 0
+        };
+        statusRows.forEach((row) => {
+            statusCounts[row._id] = row.count;
+        });
+
+        const dailyByDate = new Map(dailyRows.map((row) => [row._id, row]));
+        const daily = Array.from({length: 7}, (_, index) => {
+            const date = new Date(startDate);
+            date.setUTCDate(startDate.getUTCDate() + index);
+            const key = date.toISOString().slice(0, 10);
+            const row = dailyByDate.get(key);
+            return {
+                date: key,
+                orders: row?.orders || 0,
+                income: row?.income || 0
+            };
+        });
+
+        res.status(200).json({
+            status: 'success',
+            statistics: {
+                totalIncome: completedIncome[0]?.total || 0,
+                customerCount,
+                orderCount,
+                statusCounts,
+                daily
+            }
+        });
+    } catch (err) {
+        next(err);
+    }
+};
+
+module.exports = { createOrder, getOrders, updateOrderStatus, getAdminStatistics };

@@ -39,14 +39,19 @@ app.set('io', io);
 
 io.use(async (client, next) => {
     try {
+        const socketToken = client.handshake.auth?.token;
         const cookie = client.handshake.headers.cookie || '';
-        const authToken = cookie.split('; ')
+        const cookieToken = cookie.split('; ')
             .find((item) => item.startsWith('authToken='))
             ?.slice('authToken='.length);
+        const authToken = socketToken || cookieToken;
 
         if (!authToken) return next(new Error('Authentication required'));
 
         const payload = jwt.verify(decodeURIComponent(authToken), process.env.JWT_SECRET);
+        if (socketToken && payload.purpose !== 'socket') {
+            return next(new Error('Invalid socket token'));
+        }
         const user = await User.findById(payload.id);
 
         if (!user) return next(new Error('Authentication required'));
