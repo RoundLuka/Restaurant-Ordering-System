@@ -1,29 +1,26 @@
 const sendVerificationEmail = async (email, code) => {
-    if (!process.env.MAILTRAP_API_TOKEN || !process.env.MAIL_FROM) {
-        throw new Error("Mailtrap API token and sender email are required");
+    if (!process.env.GMAIL_GATEWAY_URL || !process.env.GMAIL_GATEWAY_SECRET) {
+        throw new Error("Gmail gateway URL and secret are required");
     }
 
-    const response = await fetch("https://send.api.mailtrap.io/api/send", {
+    const response = await fetch(process.env.GMAIL_GATEWAY_URL, {
         method: "POST",
-        headers: {
-            Authorization: `Bearer ${process.env.MAILTRAP_API_TOKEN}`,
-            "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-            from: {
-                email: process.env.MAIL_FROM,
-                name: process.env.MAIL_FROM_NAME || "Restaurant Ordering System",
-            },
-            to: [{ email }],
-            subject: "Verify your account",
-            text: `Your verification code is ${code}. It expires in 10 minutes.`,
-            html: `<p>Your verification code is <strong>${code}</strong>.</p><p>It expires in 10 minutes.</p>`,
-            category: "Account verification",
+            secret: process.env.GMAIL_GATEWAY_SECRET,
+            email,
+            code: String(code),
         }),
     });
 
+    const result = await response.json().catch(() => null);
+
     if (!response.ok) {
-        throw new Error(`Mailtrap API request failed with status ${response.status}`);
+        throw new Error(`Gmail gateway request failed with status ${response.status}`);
+    }
+
+    if (!result || !result.success) {
+        throw new Error("Gmail gateway could not send the verification email");
     }
 }
 
