@@ -1,10 +1,10 @@
-// Modules
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
-// Utils
+const { randomInt } = require('crypto');
 const User = require("../models/user.model");
 const AppError = require("../utils/AppError");
 const catchAsync = require("../utils/catchAsync");
+const sendVerificationEmail = require("../utils/email");
 
 const createToken = (user) => {
     const payload = {
@@ -13,10 +13,9 @@ const createToken = (user) => {
         email: user.email
     };
 
-    const token = jwt.sign(payload, process.env.JWT_SECRET, {
+    return jwt.sign(payload, process.env.JWT_SECRET, {
         expiresIn: process.env.JWT_EXPIRE,
     })
-    return token
 };
 
 const sendToken = (res, user) => {
@@ -29,45 +28,65 @@ const sendToken = (res, user) => {
     })
 }
 
-const signup = catchAsync(async (req, res, next) => {
+const createVerificationCode = () => String(randomInt(100000, 1000000));
+
+const setVerificationCode = async (user) => {
+    const code = createVerificationCode();
+    user.verificationCode = await bcrypt.hash(code, 10);
+    user.verificationCodeExpires = new Date(Date.now() + 10 * 60 * 1000);
+    await user.save();
+    await sendVerificationEmail(user.email, code);
+}
+
+const register = catchAsync(async (req, res, next) => {
     const {username, email, password} = req.body;
 
-    const hashedPassword = await bcrypt.hash(password, 10)
+    if (typeof username !== 'string' || typeof email !== 'string' || typeof password !== 'string' ||
+        !username.trim() || !email.trim() || !password) {
+        return next(new AppError(400, "Username, email and password are required"));
+    }
 
-    const account = await User.findOne({email})
+    const normalizedEmail = email.trim().toLowerCase();
+    const account = await User.findOne({email: normalizedEmail});
 
-    if(account) {
+    if (account) {
         return next(new AppError(400, 'Account with same email exists'))
     }
 
     const newUser = await User.create({
-        username,
-        email,
-        password: hashedPassword
-    })
+        username: username.trim(),
+        email: normalizedEmail,
+        password: await bcrypt.hash(password, 10)
+    });
 
-    newUser.password = undefined;
+    try {
+        await setVerificationCode(newUser);
+    } catch (err) {
+        await User.findByIdAndDelete(newUser._id);
+        throw err;
+    }
 
-    res.status(200).json({
+    res.status(201).json({
         status: 'success',
-        message: 'Account created!',
-        user: newUser
+        message: 'Account created. Check your email for a verification code.',
     })
 });
 
 const login = catchAsync(async (req, res, next) => {
     const {email, password} = req.body;
 
-    const user = await User.findOne({email});
-
-    if(!user) {
-        return next(new AppError(404, "Account with such email doesn't exist!"))
+    if (!email || !password) {
+        return next(new AppError(400, "Email and password are required"));
     }
 
-    const isCorrect = await bcrypt.compare(password, user.password)
+    const user = await User.findOne({email: email.trim().toLowerCase()});
 
-    if(!isCorrect) {
-        return next(new AppError(400, 'Password is incorrect!'))
+    if (!user || !(await bcrypt.compare(password, user.password))) {
+        return next(new AppError(400, 'Email or password is incorrect'))
+    }
+
+    if (!user.isVerified) {
+        return next(new AppError(403, 'Verify your email before logging in'))
     }
 
     sendToken(res, user);
@@ -75,9 +94,63 @@ const login = catchAsync(async (req, res, next) => {
 
     res.status(200).json({
         status: 'success',
-        message: 'Authotization successful!',
+        message: 'Authorization successful!',
         user
     })
 });
 
-module.exports = {signup, login}
+const verify = catchAsync(async (req, res, next) => {
+    const {email, code} = req.body;
+
+    if (typeof email !== 'string' || typeof code !== 'string' || !/^\d{6}$/.test(code.trim())) {
+        return next(new AppError(400, "Email and verification code are required"));
+    }
+
+    const user = await User.findOne({email: email.trim().toLowerCase()})
+        .select('+verificationCode +verificationCodeExpires');
+
+    if (!user || !user.verificationCode || !user.verificationCodeExpires || user.verificationCodeExpires <= new Date()) {
+        return next(new AppError(400, "Verification code is invalid or expired"));
+    }
+
+    if (!(await bcrypt.compare(String(code).trim(), user.verificationCode))) {
+        return next(new AppError(400, "Verification code is incorrect"));
+    }
+
+    user.isVerified = true;
+    user.verificationCode = undefined;
+    user.verificationCodeExpires = undefined;
+    await user.save();
+
+    res.status(200).json({
+        status: 'success',
+        message: 'Email verified successfully. You can now log in.'
+    })
+});
+
+const resendVerification = catchAsync(async (req, res, next) => {
+    const {email} = req.body;
+
+    if (typeof email !== 'string' || !email.trim()) {
+        return next(new AppError(400, "Email is required"));
+    }
+
+    const user = await User.findOne({email: email.trim().toLowerCase()});
+
+    if (!user) {
+        return next(new AppError(404, "Account with this email doesn't exist"));
+    }
+
+    if (user.isVerified) {
+        return next(new AppError(400, "This email is already verified"));
+    }
+
+    await setVerificationCode(user);
+
+    res.status(200).json({
+        status: 'success',
+        message: 'A new verification code has been sent.'
+    })
+});
+
+module.exports = {register, signup: register, login, verify, resendVerification}

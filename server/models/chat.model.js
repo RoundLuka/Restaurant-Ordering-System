@@ -6,14 +6,16 @@ const messageSchema = new mongoose.Schema({
         ref: "User",
         required: true
     },
-    group: {
+    customer: {
         type: mongoose.Types.ObjectId,
-        ref: "Group",
-        required: [true, "Group is required"]
+        ref: "User",
+        required: [true, "Customer is required"]
     },
     content: {
         type: String,
-        required: [true, 'Content is required']
+        required: [true, 'Content is required'],
+        trim: true,
+        maxlength: [2000, 'Message can't be longer than 2000 characters']
     }
 }, {
     timestamps: true

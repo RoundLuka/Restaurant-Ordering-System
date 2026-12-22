@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: restaurant-ordering-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: 7d
+      - key: EXPIRE_TIME
+        value: 7
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: MAILTRAP_HOST
+        value: sandbox.smtp.mailtrap.io
+      - key: MAILTRAP_PORT
+        value: 2525
+      - key: MAILTRAP_USER
+        sync: false
+      - key: MAILTRAP_PASS
+        sync: false
+      - key: MAIL_FROM
+        value: Restaurant Ordering System <no-reply@example.com>
+
+  - type: web
+    name: restaurant-ordering-client
+    runtime: node
+    plan: free
+    rootDir: client
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          name: restaurant-ordering-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL

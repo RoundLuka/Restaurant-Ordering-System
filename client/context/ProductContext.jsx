@@ -2,6 +2,7 @@
 
 import { useContext, createContext, useState, useEffect } from "react";
 import { toast } from "react-toastify";
+import API_URL from "../lib/api";
 
 const ProductContext = createContext();
 
@@ -9,7 +10,7 @@ const useProduct = () => useContext(ProductContext);
 
 export default useProduct;
 
-const API_URL = `${(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "")}/api/food`;
+const FOOD_URL = `${API_URL}/api/food`;
 
 export function ProductContextProvider({children}) {
     const [products, setProducts] = useState([]);
@@ -29,7 +30,7 @@ export function ProductContextProvider({children}) {
         formData.append('products', prodInfo.icon)
 
         try {
-            const response = await fetch(API_URL, {
+            const response = await fetch(FOOD_URL, {
                 method: 'POST',
                 credentials: "include",
                 body: formData
@@ -49,7 +50,7 @@ export function ProductContextProvider({children}) {
 
     const getAllProducts = async () => {
         try {
-            const response = await fetch(API_URL);
+            const response = await fetch(FOOD_URL);
             
             const data = await  response.json();
             
@@ -68,7 +69,7 @@ export function ProductContextProvider({children}) {
     
     const getProduct = async (id) => {
         try {
-            const response = await fetch(`${API_URL}/${id}`);
+            const response = await fetch(`${FOOD_URL}/${id}`);
             
             const data = await  response.json();
             
@@ -87,7 +88,7 @@ export function ProductContextProvider({children}) {
 
     const deleteProduct = async(id) => {
         try {
-            const response = await fetch(`${API_URL}/${id}`, {
+            const response = await fetch(`${FOOD_URL}/${id}`, {
                 method: 'DELETE',
                 credentials: "include",
             });
@@ -106,7 +107,7 @@ export function ProductContextProvider({children}) {
 
     const updateProduct = async (id, prodInfo) => {
         try {
-            const response = await fetch(`${API_URL}/${id}`, {
+            const response = await fetch(`${FOOD_URL}/${id}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": 'application/json'

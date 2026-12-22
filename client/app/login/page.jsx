@@ -3,7 +3,7 @@
 import useAuth from "../../context/AuthContext";
 import { useRouter } from "next/navigation";
 
-const Login = () => {
+export default function LoginPage() {
     const { login } = useAuth();
     const router = useRouter();
 
@@ -29,5 +29,3 @@ const Login = () => {
         </form>
     )
 }
-
-export default Login;

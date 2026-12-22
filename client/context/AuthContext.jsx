@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import API_URL from "../lib/api";
 
 const AuthContext = createContext();
 
@@ -9,7 +10,6 @@ const useAuth = () => useContext(AuthContext)
 
 export default useAuth;
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
 const AUTH_URL = `${API_URL}/api/auth`;
 
 export function AuthContextProvider({children}) {
@@ -48,6 +48,54 @@ export function AuthContextProvider({children}) {
         }
     }
 
+    const verify = async (cred) => {
+        try {
+            const response = await fetch(AUTH_URL + '/verify', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(cred)
+            })
+
+            const data = await response.json()
+            if(!response.ok) {
+                throw new Error(data.message)
+            }
+
+            toast.success(data.message)
+            return true
+
+        } catch (err) {
+            toast.error(err instanceof Error ? err.message : "Verification failed")
+            return null
+        }
+    }
+
+    const resendVerification = async (email) => {
+        try {
+            const response = await fetch(AUTH_URL + '/resend-verification', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({email})
+            })
+
+            const data = await response.json()
+            if(!response.ok) {
+                throw new Error(data.message)
+            }
+
+            toast.success(data.message)
+            return true
+
+        } catch (err) {
+            toast.error(err instanceof Error ? err.message : "Couldn't resend code")
+            return null
+        }
+    }
+
     const login = async (cred) => {
         try {
             const response = await fetch(AUTH_URL + '/login', {
@@ -81,7 +129,7 @@ export function AuthContextProvider({children}) {
     }
     
     return (
-        <AuthContext.Provider value={{user, register, login, logout}}>
+        <AuthContext.Provider value={{user, register, verify, resendVerification, login, logout}}>
             {children}
         </AuthContext.Provider>
     )

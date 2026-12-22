@@ -1,3 +1,6 @@
-node_modules
+node_modules/
 env
-uploads/products
+uploads/products/
+.env
+.env.*
+!.env.example

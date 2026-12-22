@@ -3,10 +3,9 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import useAuth from "../../context/AuthContext";
+import API_URL from "../../lib/api";
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
-
-const Employee = () => {
+export default function EmployeePage() {
     const { user, logout } = useAuth();
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -129,6 +128,4 @@ const Employee = () => {
             )}
         </>
     );
-};
-
-export default Employee;
+}

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import API_URL from "./lib/api";
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -18,7 +19,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/uploads/:path*",
-        destination: `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}/uploads/:path*`,
+        destination: `${API_URL}/uploads/:path*`,
       },
     ];
   },

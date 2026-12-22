@@ -5,7 +5,7 @@ import useProduct from "../../context/ProductContext";
 
 import { useState } from "react";
 
-const Admin = () => {
+export default function AdminPage() {
     const { user, logout } = useAuth();
     const { products, createProduct, deleteProduct, updateProduct } = useProduct();
 
@@ -69,7 +69,7 @@ const Admin = () => {
 
             <h2>All Products</h2>
             <div>
-                {products.map((prod, index) => {
+                {products.map((prod) => {
                     return (
                         <div key={prod._id}>
                         {prod._id === updating ? (
@@ -97,5 +97,3 @@ const Admin = () => {
         </>
     )
 }
-
-export default Admin;

@@ -8,6 +8,9 @@ const userSchema = new mongoose.Schema({
         email: {
             type: String,
             required: [true, 'Email is required'],
+            unique: true,
+            lowercase: true,
+            trim: true
         },
         password: {
             type: String,
@@ -16,6 +19,15 @@ const userSchema = new mongoose.Schema({
             type: "String",
             enum: ["Admin", "Employee", "Customer"],
             default: "Customer"
+        }, isVerified: {
+            type: Boolean,
+            default: false
+        }, verificationCode: {
+            type: String,
+            select: false
+        }, verificationCodeExpires: {
+            type: Date,
+            select: false
         }
     }, { timestamps: true }
 );

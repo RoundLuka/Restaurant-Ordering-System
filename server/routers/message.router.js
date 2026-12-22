@@ -1,10 +1,11 @@
 const express = require('express');
-const { sendMessage, deleteMessage } = require('../controllers/chat.controller');
+const { sendMessage, getMessages, deleteMessage } = require('../controllers/chat.controller');
 const protect = require('../middleware/protect.middleware');
 
 const messageRouter = express.Router();
 
-messageRouter.post('/:id', protect, sendMessage);
+messageRouter.get('/', protect, getMessages);
+messageRouter.post('/', protect, sendMessage);
 messageRouter.delete('/:id', protect, deleteMessage);
 
 module.exports = messageRouter;

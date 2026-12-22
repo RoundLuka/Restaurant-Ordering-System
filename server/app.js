@@ -6,6 +6,8 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const cookieParser = require('cookie-parser');
 const { Server } = require('socket.io');
+const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
 const morgan = require('morgan');
 const path = require("path");
 
@@ -18,8 +20,8 @@ const globalErrorHandler = require('./middleware/error.middleware');
 
 // importing routers
 const userRouter = require('./routers/user.router');
-const groupRouter = require('./routers/group.router');
 const messageRouter = require('./routers/message.router');
+const User = require('./models/user.model');
 const productRouter = require('./routers/product.router')
 const orderRouter = require('./routers/order.router')
 
@@ -33,15 +35,57 @@ const config = {
 
 const server = http.createServer(app);
 const io = new Server(server, { cors: config });
+app.set('io', io);
+
+io.use(async (client, next) => {
+    try {
+        const cookie = client.handshake.headers.cookie || '';
+        const authToken = cookie.split('; ')
+            .find((item) => item.startsWith('authToken='))
+            ?.slice('authToken='.length);
+
+        if (!authToken) return next(new Error('Authentication required'));
+
+        const payload = jwt.verify(decodeURIComponent(authToken), process.env.JWT_SECRET);
+        const user = await User.findById(payload.id);
+
+        if (!user) return next(new Error('Authentication required'));
+
+        client.user = user;
+        next();
+    } catch (err) {
+        next(new Error('Authentication required'));
+    }
+});
 
 io.on('connection', (client) => {
-    client.on('join-group', (groupId) => {
-        if (groupId) client.join(`group:${groupId}`);
-    });
+    client.on('support:join', async (customerId, callback) => {
+        try {
+            let threadId = client.user._id;
 
-    client.on('message:send', ({ groupId, message }) => {
-        if (!groupId || !message) return;
-        client.to(`group:${groupId}`).emit('message:received', message);
+            if (client.user.role !== 'Customer') {
+                if (!customerId || !mongoose.Types.ObjectId.isValid(customerId)) {
+                    if (callback) callback({ status: 'fail', message: 'A valid customer ID is required' });
+                    return;
+                }
+
+                const customer = await User.findById(customerId);
+                if (!customer || customer.role !== 'Customer') {
+                    if (callback) callback({ status: 'fail', message: 'Customer not found' });
+                    return;
+                }
+
+                threadId = customer._id;
+            } else if (customerId && customerId !== client.user.id) {
+                if (callback) callback({ status: 'fail', message: 'You can only join your own support chat' });
+                return;
+            }
+
+            client.join(`support:${threadId}`);
+            if (callback) callback({ status: 'success' });
+        } catch (err) {
+            if (callback) callback({ status: 'fail', message: 'Could not join support chat' });
+        }
     });
 
     client.on('disconnect', () => {
@@ -59,14 +103,26 @@ app.use(morgan('dev'));
 
 // Routers
 app.use('/api/auth', userRouter);
-app.use('/api/group', groupRouter);
 app.use('/api/message', messageRouter);
 app.use("/api/food", productRouter)
 app.use("/api/orders", orderRouter)
 
+app.get('/health', (req, res) => {
+    res.status(200).json({status: 'success'});
+});
+
 app.use(globalErrorHandler);
 
-server.listen(process.env.PORT || 3000, () => {
-    console.log("Server is running")
-    connectDB()
-});
+const startServer = async () => {
+    try {
+        await connectDB();
+        server.listen(process.env.PORT || 3000, () => {
+            console.log("Server is running")
+        });
+    } catch (err) {
+        console.error("Server couldn't connect to the database", err.message);
+        process.exit(1);
+    }
+};
+
+startServer();
