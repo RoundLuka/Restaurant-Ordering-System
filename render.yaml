@@ -3,6 +3,7 @@ services:
     name: restaurant-ordering-api
     runtime: node
     plan: free
+    region: frankfurt
     rootDir: server
     buildCommand: npm ci
     startCommand: npm start
@@ -35,6 +36,7 @@ services:
     name: restaurant-ordering-client
     runtime: node
     plan: free
+    region: frankfurt
     rootDir: client
     buildCommand: npm ci && npm run build
     startCommand: npm start
