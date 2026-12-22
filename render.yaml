@@ -21,15 +21,15 @@ services:
       - key: CLIENT_URL
         sync: false
       - key: MAILTRAP_HOST
-        value: sandbox.smtp.mailtrap.io
+        value: live.smtp.mailtrap.io
       - key: MAILTRAP_PORT
-        value: 2525
+        value: 587
       - key: MAILTRAP_USER
-        sync: false
+        value: api
       - key: MAILTRAP_PASS
         sync: false
       - key: MAIL_FROM
-        value: Restaurant Ordering System <no-reply@example.com>
+        sync: false
 
   - type: web
     name: restaurant-ordering-client
