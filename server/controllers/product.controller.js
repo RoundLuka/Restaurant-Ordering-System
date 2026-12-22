@@ -88,26 +88,18 @@ const getProduct = async (req, res, next) => {
 }
 
 const deleteProduct = async (req, res, next) => {
-    const userId = req.userId;
-
     try {
         const { id } = req.params;
         
         const foundProduct = await Product.findById(id);
 
-        if (foundProduct) {
-            if (foundProduct.managerId !== userId) {
-                return res.status(400).json({
-                    status: "fail",
-                    message: "You aren't permitted to delete this product"
-                })
-            }
-        } else {
+        if (!foundProduct) {
             return res.status(404).json({
                 status: "fail",
                 message: "Product you are trying to delete doesn't exist!"
             })
         }
+
         fs.unlinkSync(path.join('Images/products', foundProduct.icon));
         await Product.findByIdAndDelete(id)
     
@@ -119,22 +111,13 @@ const deleteProduct = async (req, res, next) => {
 }
 
 const updateProduct = async (req, res, next) => {
-    const  userId = req.userId;
-
     try {
         const { id } = req.params;
         const { name, description, stock, price, icon } = req.body;
 
         const found = await Product.findById(id);
 
-        if(found) {
-            if (userId !== found.managerId) {
-                return res.status(400).json({
-                    status: "fail",
-                    message: "You aren't permitted to update this product"
-                })
-            }
-        } else {
+        if (!found) {
             return res.status(404).json({
                 status: "fail",
                 message: "Product you are trying to update doesn't exist!"
