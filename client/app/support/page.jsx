@@ -1,11 +1,20 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import useAuth from "../../context/AuthContext";
 import SupportChat from "../../components/SupportChat";
 
 export default function SupportPage() {
     const { user, authLoading } = useAuth();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (user && user.role !== "Customer") {
+            router.replace("/employee/support");
+        }
+    }, [user, router]);
 
     if (authLoading) {
         return (
@@ -49,19 +58,12 @@ export default function SupportPage() {
             <main className="mx-auto w-full max-w-3xl px-4 py-20 text-center sm:px-6">
                 <div className="rounded-3xl border border-stone-200 bg-white p-10">
                     <h1 className="text-2xl font-semibold text-stone-900">
-                        Staff support inbox
+                        Opening staff support inbox
                     </h1>
 
                     <p className="mt-2 text-stone-500">
-                        Open the inbox to reply to customer conversations.
+                        Your staff conversations are loading.
                     </p>
-
-                    <Link
-                        href="/employee/support"
-                        className="mt-6 inline-flex rounded-xl bg-emerald-800 px-5 py-3 text-sm font-semibold text-white"
-                    >
-                        Open support inbox
-                    </Link>
                 </div>
             </main>
         );
